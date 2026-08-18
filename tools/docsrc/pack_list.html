@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NETRA — Component Pack List</title>
+<style>
+  @page { size: A4; margin: 12mm 10mm 14mm 10mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 9.6pt; color: #111; line-height: 1.35; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 2mm 0; letter-spacing: -0.5px; }
+  h2 { font-size: 12pt; margin: 6mm 0 2mm 0; padding: 2mm 3mm; background: #14304f; color: #fff; border-radius: 2px; }
+  .sub { color: #555; font-size: 9.5pt; margin: 0 0 4mm 0; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 2mm; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th { background: #e8ecf3; text-align: left; font-size: 8pt; text-transform: uppercase;
+       letter-spacing: 0.4px; padding: 1.8mm; border-bottom: 1.3px solid #9aa7bd; }
+  td { padding: 2.6mm 1.8mm; border-bottom: 0.6px solid #cfd6e0; vertical-align: middle; }
+  tr:nth-child(even) td { background: #f7f9fc; }
+  .c-box { width: 10mm; text-align: center; }
+  .c-qty { width: 18mm; text-align: center; }
+  .c-flag { width: 24mm; text-align: center; }
+  .bigbox { width: 6.5mm; height: 6.5mm; border: 1.4px solid #222; display: inline-block; border-radius: 1px; }
+  .qty { font-size: 13pt; font-weight: 700; color: #14304f; }
+  .item { font-weight: 700; font-size: 10.2pt; }
+  .pn { font-family: Consolas, monospace; font-weight: 700; font-size: 9.4pt; color: #7f1d1d; }
+  .spec { color: #333; font-size: 9pt; }
+  .flag { display: inline-block; border-radius: 3px; padding: 0.8mm 1.8mm; font-size: 7.4pt;
+          font-weight: 700; letter-spacing: 0.3px; }
+  .f-crit { background: #7f1d1d; color: #fff; }
+  .f-req  { background: #b45309; color: #fff; }
+  .f-imp  { background: #1d4ed8; color: #fff; }
+  .exact { background: #fee2e2; border: 1.2px solid #b91c1c; color: #7f1d1d; border-radius: 2px;
+           padding: 0.6mm 1.6mm; font-size: 7.6pt; font-weight: 700; display: inline-block; margin-top: 1mm; }
+  .stop { background: #fff1f1; border: 2px solid #b91c1c; border-radius: 3px; padding: 3.5mm; margin: 4mm 0; }
+  .stop h3 { margin: 0 0 2mm 0; font-size: 12pt; color: #7f1d1d; }
+  .good { background: #f2faf3; border-left: 4px solid #218739; padding: 3mm; margin: 3mm 0; border-radius: 2px; }
+  .info { background: #f2f7ff; border-left: 4px solid #2c5aa0; padding: 3mm; margin: 3mm 0; border-radius: 2px; }
+  .hdr { border: 2px solid #14304f; border-radius: 3px; padding: 4.5mm; margin-bottom: 4mm; }
+  .kpi { display: flex; gap: 3mm; margin-top: 4mm; }
+  .kpi div { flex: 1; border: 1px solid #c3ccd9; border-radius: 3px; padding: 2.4mm; text-align: center; }
+  .kpi b { display: block; font-size: 15pt; color: #14304f; }
+  .kpi span { font-size: 7pt; text-transform: uppercase; letter-spacing: 0.3px; color: #666; }
+  .sect { font-size: 10.5pt; font-weight: 700; color: #14304f; margin: 5mm 0 1.5mm 0;
+          border-bottom: 1.4px solid #14304f; padding-bottom: 1mm; }
+  .cnt { float: right; font-weight: 400; font-size: 8.6pt; color: #666; }
+  .pagebreak { page-break-before: always; }
+  ul { margin: 1.5mm 0 2mm 0; padding-left: 5.5mm; } li { margin-bottom: 1.3mm; }
+  .sign { margin-top: 6mm; border: 1px solid #999; border-radius: 3px; padding: 4mm; font-size: 9pt; }
+  .line { display: inline-block; border-bottom: 0.8px solid #333; width: 55mm; }
+  .small { font-size: 8.4pt; color: #555; }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>NETRA — Component Pack List</h1>
+  <div class="sub">Hand this sheet to the counter. Every line is one item to pack. Tick the box as it goes in the bag.</div>
+  <div class="kpi">
+    <div><b>26</b><span>lines to pack</span></div>
+    <div><b>10</b><span>critical</span></div>
+    <div><b>6</b><span>must be exact</span></div>
+    <div><b>₹5,075</b><span>indicative</span></div>
+    <div><b>8</b><span>sections</span></div>
+  </div>
+</div>
+
+<div class="stop">
+  <h3>⚠ SIX ITEMS MUST BE EXACTLY AS WRITTEN — no equivalents</h3>
+  <table style="margin:0">
+  <tr><td style="width:46%;border:none;padding:1.4mm 0"><b>1. STM32 board</b> — must be <span class="pn">NUCLEO-L476RG</span></td>
+      <td style="border:none;padding:1.4mm 0" class="small">Not F103 / Blue Pill, not F401RE, not L476RE. Genuine ST</td></tr>
+  <tr><td style="border:none;padding:1.4mm 0"><b>2. MOSFET</b> — must start with <span class="pn">IRL</span></td>
+      <td style="border:none;padding:1.4mm 0" class="small">IRLB8721 or IRLZ44N. <b>Refuse IRF520 / IRF540</b></td></tr>
+  <tr><td style="border:none;padding:1.4mm 0"><b>3. Relay module</b> — must be <b>5 V coil</b>, opto-isolated</td>
+      <td style="border:none;padding:1.4mm 0" class="small">Check the voltage printed on the relay body. Not 12 V</td></tr>
+  <tr><td style="border:none;padding:1.4mm 0"><b>4. LED strip</b> — must be <b>12 V</b></td>
+      <td style="border:none;padding:1.4mm 0" class="small">Not 5 V, not 24 V. 5050 type</td></tr>
+  <tr><td style="border:none;padding:1.4mm 0"><b>5. Power adapter</b> — must be <b>regulated</b></td>
+      <td style="border:none;padding:1.4mm 0" class="small">An unregulated 12 V unit sits near 17 V and destroys the relay coils</td></tr>
+  <tr><td style="border:none;padding:1.4mm 0"><b>6. Micro-USB cable</b> — must carry <b>data</b></td>
+      <td style="border:none;padding:1.4mm 0" class="small">A charge-only cable cannot program the board</td></tr>
+  </table>
+</div>
+
+<div class="sect">Section A · Boards, modules and cables <span class="cnt">5 lines</span></div>
+<table>
+<thead><tr><th class="c-box">Pack</th><th>Item</th><th>Exact specification</th><th class="c-qty">Qty</th><th class="c-flag">Priority</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">STM32 development board<br><span class="pn">NUCLEO-L476RG</span></td>
+<td class="spec">Genuine STMicroelectronics. 64-pin Nucleo with on-board ST-LINK debugger.<br><span class="exact">EXACT PART — no equivalent</span></td>
+<td class="c-qty"><span class="qty">1</span></td><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">RS-485 transceiver module<br><span class="pn">MAX3485</span></td>
+<td class="spec">3.3 V module with DE/RE pins broken out.<br><span class="small">If only the 5 V <b>MAX485</b> is available, that is acceptable — take it and say so.</span></td>
+<td class="c-qty"><span class="qty">1</span></td><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">USB to RS-485 converter</td>
+<td class="spec">USB dongle, CH340 or FTDI chipset. Screw-terminal A/B output preferred</td>
+<td class="c-qty"><span class="qty">1</span></td><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Relay module, 4 channel</td>
+<td class="spec">SPDT 10 A contacts, opto-isolated inputs, <b>5 V coil</b>, flyback diodes fitted, JD-VCC jumper present.<br><span class="exact">5 V COIL — check the relay body</span></td>
+<td class="c-qty"><span class="qty">1</span></td><td class="c-flag"><span class="flag f-req">REQUIRED</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Micro-USB cable</td>
+<td class="spec">Standard USB-A to micro-USB, <b>data capable</b>, about 1 m<br><span class="exact">DATA CABLE — not charge-only</span></td>
+<td class="c-qty"><span class="qty">1</span></td><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td></tr>
+</tbody></table>
+
+<div class="sect">Section B · Semiconductors <span class="cnt">3 lines · 17 pieces</span></div>
+<table>
+<thead><tr><th class="c-box">Pack</th><th>Item</th><th>Exact specification</th><th class="c-qty">Qty</th><th class="c-flag">Priority</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">N-channel MOSFET<br><span class="pn">IRLB8721</span> or <span class="pn">IRLZ44N</span></td>
+<td class="spec">Logic-level, TO-220 package.<br><span class="exact">PART NUMBER MUST START WITH "IRL" — refuse IRF520 / IRF540</span></td>
+<td class="c-qty"><span class="qty">2</span></td><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Rectifier diode<br><span class="pn">1N4007</span></td>
+<td class="spec">1 A, 1000 V, through-hole</td>
+<td class="c-qty"><span class="qty">5</span></td><td class="c-flag"><span class="flag f-imp">IMPORTANT</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">LED, 5 mm</td>
+<td class="spec">Standard 5 mm through-hole, red or assorted colours</td>
+<td class="c-qty"><span class="qty">10</span></td><td class="c-flag"><span class="flag f-req">REQUIRED</span></td></tr>
+</tbody></table>
+
+<div class="sect">Section C · Passive components <span class="cnt">2 lines</span></div>
+<table>
+<thead><tr><th class="c-box">Pack</th><th>Item</th><th>Exact specification</th><th class="c-qty">Qty</th><th class="c-flag">Priority</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Resistor assortment box</td>
+<td class="spec">¼ watt carbon film, mixed values, 20–50 pieces of each.<br><b>Must contain 220 Ω, 10 kΩ and 1 kΩ.</b> If no box is available, ask for 10 each of those three values instead</td>
+<td class="c-qty"><span class="qty">1 box</span></td><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Electrolytic capacitor</td>
+<td class="spec">100 µF, 25 V or higher, radial through-hole</td>
+<td class="c-qty"><span class="qty">2</span></td><td class="c-flag"><span class="flag f-imp">IMPORTANT</span></td></tr>
+</tbody></table>
+
+<div class="sect">Section D · Switches and mechanical <span class="cnt">3 lines · 7 pieces</span></div>
+<table>
+<thead><tr><th class="c-box">Pack</th><th>Item</th><th>Exact specification</th><th class="c-qty">Qty</th><th class="c-flag">Priority</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Reed switch with magnet</td>
+<td class="spec">Surface-mount door / window contact set, NO or NC, wired type</td>
+<td class="c-qty"><span class="qty">1 set</span></td><td class="c-flag"><span class="flag f-req">REQUIRED</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Push button, momentary</td>
+<td class="spec">Tactile push switch, normally open, with coloured cap</td>
+<td class="c-qty"><span class="qty">4</span></td><td class="c-flag"><span class="flag f-req">REQUIRED</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Microswitch, lever type</td>
+<td class="spec">SPDT lever microswitch (limit-switch style)</td>
+<td class="c-qty"><span class="qty">2</span></td><td class="c-flag"><span class="flag f-req">REQUIRED</span></td></tr>
+</tbody></table>
+
+<div class="pagebreak"></div>
+
+<div class="sect">Section E · Lighting <span class="cnt">2 lines</span></div>
+<table>
+<thead><tr><th class="c-box">Pack</th><th>Item</th><th>Exact specification</th><th class="c-qty">Qty</th><th class="c-flag">Priority</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">LED strip</td>
+<td class="spec">5050 type, <b>12 volt</b>, warm white, 60 LED per metre. Half a metre is enough.<br><span class="exact">12 V — not 5 V, not 24 V</span></td>
+<td class="c-qty"><span class="qty">0.5 m</span></td><td class="c-flag"><span class="flag f-req">REQUIRED</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Solderless strip connector</td>
+<td class="spec">Clip-on 2-pin connector for 10 mm single-colour 5050 strip, with lead wires.<br><span class="small">Ask for "LED strip connector, solderless, 2 pin, 10 mm". Needed because the cut end of the strip is bare copper</span></td>
+<td class="c-qty"><span class="qty">2</span></td><td class="c-flag"><span class="flag f-req">REQUIRED</span></td></tr>
+</tbody></table>
+
+<div class="sect">Section F · Power <span class="cnt">3 lines</span></div>
+<table>
+<thead><tr><th class="c-box">Pack</th><th>Item</th><th>Exact specification</th><th class="c-qty">Qty</th><th class="c-flag">Priority</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">DC power adapter</td>
+<td class="spec"><b>12 volt, 5 amp, regulated.</b> Barrel plug 5.5 mm outer / 2.1 mm inner.<br><span class="exact">REGULATED — an unregulated unit reads ~17 V unloaded</span></td>
+<td class="c-qty"><span class="qty">1</span></td><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Inline fuse holder + fuses</td>
+<td class="spec">Inline holder for 5 × 20 mm glass fuse, plus <b>2 A slow-blow</b> fuses</td>
+<td class="c-qty"><span class="qty">1 + 3</span></td><td class="c-flag"><span class="flag f-imp">IMPORTANT</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">DC barrel jack adapter</td>
+<td class="spec">Female 5.5 × 2.1 mm socket to 2-way screw terminal</td>
+<td class="c-qty"><span class="qty">2</span></td><td class="c-flag"><span class="flag f-req">REQUIRED</span></td></tr>
+</tbody></table>
+
+<div class="sect">Section G · Wire, connectors and prototyping <span class="cnt">4 lines</span></div>
+<table>
+<thead><tr><th class="c-box">Pack</th><th>Item</th><th>Exact specification</th><th class="c-qty">Qty</th><th class="c-flag">Priority</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Breadboard</td>
+<td class="spec">830 tie-point solderless breadboard with power rails</td>
+<td class="c-qty"><span class="qty">1</span></td><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Jumper wire set</td>
+<td class="spec">120 piece combined set — male-to-male, male-to-female and female-to-female, about 20 cm</td>
+<td class="c-qty"><span class="qty">1 set</span></td><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Hook-up wire</td>
+<td class="spec"><b>22 AWG</b> stranded, one small roll red and one black</td>
+<td class="c-qty"><span class="qty">2 rolls</span></td><td class="c-flag"><span class="flag f-req">REQUIRED</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Screw terminal block</td>
+<td class="spec">2-way PCB screw terminal, 5 mm pitch</td>
+<td class="c-qty"><span class="qty">4</span></td><td class="c-flag"><span class="flag f-imp">IMPORTANT</span></td></tr>
+</tbody></table>
+
+<div class="sect">Section H · Tools and consumables <span class="cnt">4 lines</span></div>
+<table>
+<thead><tr><th class="c-box">Pack</th><th>Item</th><th>Exact specification</th><th class="c-qty">Qty</th><th class="c-flag">Priority</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Digital multimeter</td>
+<td class="spec">Any basic model that measures DC voltage, continuity and diode test</td>
+<td class="c-qty"><span class="qty">1</span></td><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Wire stripper / cutter</td>
+<td class="spec">Small hand stripper suitable for 22–26 AWG</td>
+<td class="c-qty"><span class="qty">1</span></td><td class="c-flag"><span class="flag f-req">REQUIRED</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Screwdriver set, small</td>
+<td class="spec">Precision flat and Phillips, for screw terminals</td>
+<td class="c-qty"><span class="qty">1 set</span></td><td class="c-flag"><span class="flag f-imp">IMPORTANT</span></td></tr>
+
+<tr><td class="c-box"><span class="bigbox"></span></td>
+<td class="item">Insulation tape</td>
+<td class="spec">PVC electrical tape, one roll</td>
+<td class="c-qty"><span class="qty">1</span></td><td class="c-flag"><span class="flag f-imp">IMPORTANT</span></td></tr>
+</tbody></table>
+
+<div class="good">
+<b>Check before leaving the counter</b> — five quick physical checks that catch almost every wrong part:
+<ul>
+  <li>The Nucleo box says <b>L476RG</b>.</li>
+  <li>The MOSFET's metal tab is stamped with a part number starting <b>IRL</b>.</li>
+  <li>The relay body is printed <b>5 VDC</b>.</li>
+  <li>The strip reel or label says <b>DC 12 V</b>.</li>
+  <li>The adapter label says <b>12 V</b> and at least <b>4 A</b>, and the word <b>regulated</b> or <b>SMPS</b>.</li>
+</ul>
+</div>
+
+<div class="pagebreak"></div>
+
+<h2>Necessity audit — why each line is on this list</h2>
+<p style="margin:1.5mm 0">Every item was reviewed against one question: <b>can the build be completed and verified without it?</b>
+Nothing is on this list for convenience.</p>
+
+<table>
+<thead><tr><th class="c-flag">Priority</th><th>Item</th><th>What happens without it</th></tr></thead>
+<tbody>
+<tr><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td><td><b>NUCLEO-L476RG</b></td><td>No microcontroller. The firmware targets this exact family and cannot run on another</td></tr>
+<tr><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td><td><b>MOSFET, IRL type</b></td><td>Dimming runs at 1 kHz. A relay physically cannot switch that fast — it buzzes and wears out</td></tr>
+<tr><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td><td><b>Multimeter</b></td><td>You cannot confirm the supply voltage or the relay's logic sense. This is the item whose absence destroys other items</td></tr>
+<tr><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td><td><b>12 V regulated adapter</b></td><td>No power. An unregulated one over-volts the relay coils and the strip</td></tr>
+<tr><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td><td><b>Resistor assortment</b></td><td>The 220 Ω gate resistor and 10 kΩ pull-down are both mandatory; without the pull-down the strip glows at power-up</td></tr>
+<tr><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td><td><b>Breadboard + jumper set</b></td><td>Nothing can be assembled at all</td></tr>
+<tr><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td><td><b>MAX3485 + USB-RS485</b></td><td>No field bus. Modbus RTU is half the system architecture</td></tr>
+<tr><td class="c-flag"><span class="flag f-crit">CRITICAL</span></td><td><b>Micro-USB data cable</b></td><td>The board cannot be programmed. A charge-only cable powers it and nothing more</td></tr>
+<tr><td class="c-flag"><span class="flag f-req">REQUIRED</span></td><td><b>Relay module</b></td><td>No gate output and no fourth lighting channel</td></tr>
+<tr><td class="c-flag"><span class="flag f-req">REQUIRED</span></td><td><b>LED strip + connector</b></td><td>No load to dim. The connector matters because a cut strip has bare pads and there is no soldering iron on this list</td></tr>
+<tr><td class="c-flag"><span class="flag f-req">REQUIRED</span></td><td><b>5 mm LEDs</b></td><td>The gate output drives an LED in place of the solenoid. Without one the gate has no visible state</td></tr>
+<tr><td class="c-flag"><span class="flag f-req">REQUIRED</span></td><td><b>Reed switch, button, microswitch</b></td><td>Three of the system's interrupt-driven inputs — door contact, request-to-exit, tamper — cannot be demonstrated</td></tr>
+<tr><td class="c-flag"><span class="flag f-req">REQUIRED</span></td><td><b>Hook-up wire, 22 AWG</b></td><td>Jumper wires are too thin for the 0.6 A strip feed</td></tr>
+<tr><td class="c-flag"><span class="flag f-req">REQUIRED</span></td><td><b>Barrel jack adapter</b></td><td>The adapter's plug would have to be cut off, which is destructive and hard to reverse</td></tr>
+<tr><td class="c-flag"><span class="flag f-req">REQUIRED</span></td><td><b>Wire stripper</b></td><td>22 AWG has to be stripped and cut cleanly. Teeth and scissors nick the conductor and cause intermittent faults</td></tr>
+<tr><td class="c-flag"><span class="flag f-imp">IMPORTANT</span></td><td><b>Fuse holder + fuses</b></td><td>A short becomes a blown ₹10 fuse instead of a dead ₹2,200 board</td></tr>
+<tr><td class="c-flag"><span class="flag f-imp">IMPORTANT</span></td><td><b>1N4007 diodes</b></td><td>Not needed today, mandatory the moment any coil is fitted. Buying now costs ₹15 and prevents a destroyed relay later</td></tr>
+<tr><td class="c-flag"><span class="flag f-imp">IMPORTANT</span></td><td><b>100 µF capacitors</b></td><td>Rail decoupling. Without it, switching dips can reset the board</td></tr>
+<tr><td class="c-flag"><span class="flag f-imp">IMPORTANT</span></td><td><b>Screw terminals</b></td><td>Twisted wire pushed into a breadboard rail works loose under a 0.6 A load</td></tr>
+<tr><td class="c-flag"><span class="flag f-imp">IMPORTANT</span></td><td><b>Screwdriver, insulation tape</b></td><td>Terminals cannot be tightened; bare 12 V joints cannot be insulated</td></tr>
+</tbody>
+</table>
+
+<div class="info">
+<b>Five items were added by this audit</b> and were not on the earlier lists. Two of them
+would have stopped the build outright:
+<ul>
+  <li><b>5 mm LEDs</b> — the gate output needs one, and no earlier list included a discrete LED.</li>
+  <li><b>Solderless LED strip connector</b> — a cut strip end is bare copper. The soldering iron was deliberately removed to save money, which left no way to attach wires.</li>
+  <li><b>Wire stripper</b>, <b>screwdriver</b>, <b>insulation tape</b> — assumed rather than listed.</li>
+</ul>
+Total added: <b>₹510</b>. This is why the pack list totals ₹5,075 rather than ₹4,565.
+</div>
+
+<h2>What the shop may offer instead — refuse these</h2>
+<table>
+<thead><tr><th>They may offer</th><th>Why it must be refused</th></tr></thead>
+<tbody>
+<tr><td><b>Blue Pill</b> / STM32F103 board</td><td>Different microcontroller family. Missing the peripheral the audio system needs and has one-sixth the memory. The firmware will not run</td></tr>
+<tr><td><b>IRF520</b> or <b>IRF540</b> MOSFET or module</td><td>Needs more than 3.3 V on the gate. It will run hot, half-on, and can fail short-circuit</td></tr>
+<tr><td>Relay module with a <b>12 V</b> coil</td><td>Will not switch from the 5 V control rail</td></tr>
+<tr><td><b>5 V</b> or <b>24 V</b> LED strip</td><td>The whole build is a single 12 V rail</td></tr>
+<tr><td>Unregulated 12 V adapter</td><td>Sits near 17 V with no load, above the relay and strip ratings</td></tr>
+<tr><td>Charge-only micro-USB cable</td><td>Cannot carry data, so the board cannot be programmed</td></tr>
+<tr><td>ACS712 <b>20 A</b> / <b>30 A</b>, or a clamp-type CT</td><td>Only relevant later — but note both are wrong for this build. The 5 A version is needed, and a clamp CT cannot measure DC at all</td></tr>
+</tbody></table>
+
+<div class="sign">
+<b>Pack check</b><br><br>
+Lines packed <span class="line"></span> of <b>26</b> &nbsp;&nbsp;&nbsp;
+Packed by <span class="line"></span><br><br>
+Date <span class="line"></span> &nbsp;&nbsp;&nbsp;
+Received by <span class="line"></span>
+<div class="small" style="margin-top:3mm">Any line not available — write it here so it can be sourced elsewhere rather than substituted:<br><br>
+<span class="line" style="width:100%"></span><br><br><span class="line" style="width:100%"></span></div>
+</div>
+
+<div class="small" style="margin-top:5mm;border-top:0.8px solid #999;padding-top:2mm">
+NETRA Build A · 26 lines · indicative total ₹5,075 (August 2026 retail, verify at the counter) ·
+Six lines must be exactly as specified · Companion documents: <b>NETRA_Final_BOM.pdf</b>,
+<b>NETRA_Technical_Manual.pdf</b>
+</div>
+
+</body>
+</html>

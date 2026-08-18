@@ -1,0 +1,189 @@
+# NETRA-3 edge node configuration.
+# One file per edge node. Cameras listed here are the ones this node owns.
+
+node:
+  device_id: EDGE-01
+  site_id: NETRA-3-DEMO
+  # Frames the analytics loop targets. Detection runs on every Nth frame
+  # (see detector.stride); tracking runs on all of them.
+  target_fps: 12
+  # RTSP media transport. Keep this at tcp for any containerised or
+  # NAT'd deployment: with udp the control handshake succeeds but the media
+  # never arrives, which presents as a camera that opens and then reads
+  # nothing. Set to an empty value to leave FFmpeg's default alone.
+  rtsp_transport: tcp
+
+mqtt:
+  host: localhost
+  port: 8883
+  username: netra_edge
+  password: CHANGEME_mqtt_password
+  tls: true
+  ca_cert: ../infra/certs/ca.crt
+
+api:
+  base_url: http://localhost:8000
+  # Service account with the 'operator' role, used for the FRS identify call.
+  email: edge@netra.local
+  password: CHANGEME_edge_password
+
+detector:
+  # YOLOv8s is the accuracy/latency sweet spot on Orin Nano at 1080p.
+  # Export to TensorRT INT8 for deployment: see tools/export_engine.py.
+  weights: models/yolov8s.pt
+  engine: models/yolov8s_int8.engine   # used if present
+  conf_threshold: 0.35
+  iou_threshold: 0.50
+  # Run detection every Nth frame. Tracks are propagated on the gaps, which
+  # buys throughput at negligible accuracy cost for pedestrian speeds.
+  stride: 2
+  classes:
+    person: 0
+    backpack: 24
+    handbag: 26
+    suitcase: 28
+
+tracker:
+  # ByteTrack thresholds.
+  track_high_thresh: 0.50
+  track_low_thresh: 0.10
+  new_track_thresh: 0.60
+  # Frames a track survives without a detection before it's dropped.
+  track_buffer: 30
+  match_thresh: 0.80
+
+analytics:
+  # How often zone metrics are published, seconds.
+  metrics_interval: 1.0
+  # Rolling window used for flow and speed estimates, seconds.
+  flow_window: 5.0
+
+  stampede:
+    # Precursor = density above this AND mean speed below the stall
+    # threshold AND density still climbing over the trend window.
+    density_threshold: 3.0
+    speed_stall_mps: 0.25
+    trend_window_s: 20.0
+    min_head_count: 15
+
+  counter_flow:
+    # A crowd this size, agreeing this strongly on a direction, before any
+    # individual can be called counter-flow. Coherence is |mean unit heading|.
+    min_crowd_tracks: 5
+    min_coherence: 0.50
+    # Ignore anyone barely moving — a stationary person opposes nothing.
+    min_speed_mps: 0.30
+    # Degrees away from the crowd direction that counts as 'against'.
+    angle_threshold_deg: 120
+    confirm_seconds: 3.0
+
+  flow_anomaly:
+    # Compared against this zone's own rolling baseline, not a fixed speed.
+    baseline_window_s: 120.0
+    min_baseline_samples: 30
+    # Fire when mean speed falls to this fraction of the baseline…
+    speed_drop_ratio: 0.40
+    # …or when directional coherence drops by this much from baseline.
+    # Only meaningful if the zone was coherent to begin with.
+    min_baseline_coherence: 0.45
+    coherence_drop: 0.35
+    min_head_count: 8
+    confirm_seconds: 5.0
+    holdoff_s: 60.0
+
+  loitering:
+    dwell_seconds: 120
+    # Track must stay within this radius (metres) to count as loitering.
+    radius_m: 3.0
+
+  abandoned_object:
+    dwell_seconds: 60
+    # Object must be this far from any tracked person to be 'abandoned'.
+    min_person_distance_m: 3.0
+
+  fallen_person:
+    # Aspect ratio (w/h) above which a person box reads as horizontal.
+    aspect_ratio: 1.4
+    confirm_seconds: 3.0
+
+frs:
+  enabled: false
+  # Only CAM-03 runs face recognition.
+  camera: CAM-03
+  det_size: [640, 640]
+  min_face_px: 60
+  min_quality: 0.45
+  # Don't re-probe the same track more than once per this interval.
+  reprobe_seconds: 5.0
+
+# Modbus RTU master for the STM32 field controller — interface I-08.
+# This is the only path by which acoustic events, relay power, gate decisions
+# and tamper reach the command tier. With it disabled the MCU is invisible.
+fieldbus:
+  enabled: true
+  device_id: MCU-01
+  gate_id: GATE-01
+  # USB-RS485 adapter on the edge node. Persistent by-id path is safer than
+  # ttyUSB0, which renumbers when adapters are plugged in a different order.
+  port: /dev/serial/by-id/usb-FTDI_FT232R_USB_UART-if00-port0
+  baudrate: 115200
+  slave_id: 1
+  # Per-transaction response timeout. The controller answers in under 10 ms;
+  # 0.5 s only matters when the cable is unplugged.
+  timeout: 0.5
+  # 1 Hz is the ICD polling contract (docs/12_ICD.md §5). Faster buys nothing:
+  # the acoustic path already confirms over 3 frames on the MCU.
+  poll_interval: 1.0
+
+clips:
+  # Seconds of pre-roll kept in the ring buffer for event clips.
+  pre_seconds: 10
+  post_seconds: 10
+  output_dir: /var/lib/netra/clips
+
+health:
+  interval_seconds: 10
+
+cameras:
+  - id: CAM-01
+    zone_id: 1
+    role: flow
+    source: rtsp://192.168.10.11:554/stream1
+    resolution: [2560, 1440]
+    fps: 15
+    homography: [0.0041, -0.0002, -2.11, 0.0001, 0.0038, -1.42, 0.0000, 0.0009, 1.0]
+    tripwires:
+      - id: TW-1
+        name: Entry line
+        p1: [320, 880]
+        p2: [1600, 880]
+        positive_dir: south
+    restricted: []
+
+  - id: CAM-02
+    zone_id: 2
+    role: density
+    source: rtsp://192.168.10.12:554/stream1
+    resolution: [2560, 1440]
+    fps: 10
+    homography: [0.0033, 0.0001, -3.40, -0.0001, 0.0034, -2.85, 0.0000, 0.0006, 1.0]
+    tripwires: []
+    restricted:
+      - id: RZ-1
+        name: Plant room approach
+        polygon: [[1980, 620], [2400, 620], [2400, 1180], [1980, 1180]]
+
+  - id: CAM-03
+    zone_id: 3
+    role: frs
+    source: rtsp://192.168.10.13:554/stream1
+    resolution: [1920, 1080]
+    fps: 20
+    homography: [0.0052, 0.0000, -1.05, 0.0000, 0.0050, -0.88, 0.0000, 0.0011, 1.0]
+    tripwires:
+      - id: TW-2
+        name: Turnstile throat
+        p1: [640, 700]
+        p2: [1280, 700]
+        positive_dir: north
+    restricted: []

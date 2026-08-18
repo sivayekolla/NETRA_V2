@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * NETRA ICCC palette.
+ *
+ * Dark is the default — this runs on a control-room video wall where a light
+ * UI would wash out the camera tiles beside it. Light mode is a selected
+ * variant, stepped for the light surface, not an automatic inversion.
+ *
+ * ── The accent is chrome, never data ────────────────────────────────────
+ * The violet accent below is for interactive chrome only: active navigation,
+ * primary buttons, focus rings, slider handles. It must never stroke or fill
+ * a data mark, and it is never a fourth categorical slot. This is measured,
+ * not stylistic — against --series-1 the accent scores OKLab ΔE 5.5 under
+ * deuteranopia and 12.6 under normal vision, both below the 6.0 CVD floor and
+ * the 15.0 normal-vision floor. A violet line and the Z-ENTRY line would be
+ * the same line to a large minority of operators.
+ *
+ * ── The categorical series are unchanged ────────────────────────────────
+ * Zone → slot is fixed, so a filter that hides a zone never repaints the
+ * rest. Re-validated against this file's darker card surface (#13131b):
+ * all checks PASS — worst adjacent CVD ΔE 9.4 (deutan, Z-GATE↔Z-CONCOURSE),
+ * worst normal-vision ΔE 26.5, all three ≥ 3:1 on surface.
+ *
+ * Status steps are reserved for good/warning/serious/critical and are never
+ * reused as a series. All four clear 3:1 on the card surface (3.85–10.07).
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Three planes: page, card, and raised (inputs, hover, tracks). */
+  --page-plane: #0a0a0f;
+  --surface-1: #13131b;
+  --surface-2: #1a1a24;
+  --surface-3: #23232f;
+
+  /* Ink, measured against --surface-1. */
+  --text-primary: #ffffff; /* 18.5:1 */
+  --text-secondary: #c9c9d4; /* 11.3:1 */
+  --text-muted: #8b8b9c; /* 5.5:1 */
+  --text-faint: #6e6e80; /* 3.7:1 — decorative only, never load-bearing */
+
+  /* Chrome accent. See the note above: not for data. */
+  --accent: #6d4aff; /* fill; white label on it is 5.15:1 */
+  --accent-hover: #7d5eff;
+  --accent-ink: #a78bfa; /* violet text and icons, 6.8:1 */
+  --accent-soft: rgba(109, 74, 255, 0.14);
+  --accent-ring: rgba(109, 74, 255, 0.45);
+
+  --gridline: #21212c;
+  --baseline: #2f2f3d;
+  --border-hairline: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.13);
+
+  --series-1: #3987e5; /* Z-ENTRY */
+  --series-2: #d95926; /* Z-CONCOURSE */
+  --series-3: #199e70; /* Z-GATE */
+
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  /* Long, low-opacity shadow. On a near-black page a tight dark shadow is
+     invisible; the lift has to come from spread. */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --page-plane: #f7f7fa;
+  --surface-1: #ffffff;
+  --surface-2: #f2f2f6;
+  --surface-3: #e8e8ef;
+
+  --text-primary: #0b0b12;
+  --text-secondary: #4a4a58;
+  --text-muted: #6f6f80;
+  --text-faint: #90909e;
+
+  --accent: #5b34e8;
+  --accent-hover: #4c28d4;
+  --accent-ink: #5b34e8;
+  --accent-soft: rgba(91, 52, 232, 0.1);
+  --accent-ring: rgba(91, 52, 232, 0.35);
+
+  --gridline: #e6e6ec;
+  --baseline: #cfcfd8;
+  --border-hairline: rgba(11, 11, 18, 0.08);
+  --border-strong: rgba(11, 11, 18, 0.16);
+
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+
+  --shadow-card: 0 1px 2px rgba(11, 11, 18, 0.06), 0 8px 24px rgba(11, 11, 18, 0.06);
+}
+
+html,
+body {
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Columns of numbers must align vertically. Deliberately NOT applied to hero
+ * figures or stat-tile values: tabular-nums gives every digit the width of a
+ * '0', which makes a large standalone number like 121 look loose.
+ */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Building blocks ──────────────────────────────────────────────────── */
+
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border-hairline);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Range inputs are the one control browsers style so differently that
+   leaving them native breaks the layout. Track and handle only. */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface-1);
+  cursor: pointer;
+  box-shadow: 0 0 0 1px var(--accent-ring);
+}
+
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface-1);
+  cursor: pointer;
+}
+
+.slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+.slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Keyboard focus must be visible on every interactive surface. */
+:where(button, a, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+@keyframes netra-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.pulse-critical {
+  animation: netra-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes netra-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: netra-spin 900ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-critical,
+  .spin {
+    animation: none;
+  }
+}
+
+/* Thin scrollbars — the alarm queue scrolls and a default bar is 16px of
+   chrome in a 380px column. */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: var(--radius-pill);
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

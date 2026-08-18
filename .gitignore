@@ -1,0 +1,34 @@
+# Secrets — never commit these
+.env
+infra/certs/
+infra/mosquitto/passwd
+
+# Trained model artefacts
+edge/models/
+firmware/Inc/netra_cnn_weights.h
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Firmware
+firmware/build/
+vendor/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+_video/

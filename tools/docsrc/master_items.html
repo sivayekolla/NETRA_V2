@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NETRA — Master Items List</title>
+<style>
+  @page { size: A4; margin: 13mm 11mm 15mm 11mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 8.7pt; color: #111; line-height: 1.32; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2mm 0; letter-spacing: -0.4px; }
+  h2 { font-size: 11pt; margin: 6mm 0 2.5mm 0; padding: 1.7mm 2.5mm; background: #14304f; color: #fff; border-radius: 2px; }
+  h2.s2 { background: #1d4ed8; } h2.s3 { background: #b45309; } h2.s4 { background: #7f1d1d; }
+  h2.add { background: #14532d; } h2.cut { background: #6b7280; }
+  .sub { color: #555; font-size: 9pt; margin: 0 0 4mm 0; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 2mm; }
+  thead { display: table-header-group; }   /* repeat headers when a table breaks */
+  tr { page-break-inside: avoid; }
+  th { background: #e8ecf3; text-align: left; font-size: 7.5pt; text-transform: uppercase;
+       letter-spacing: 0.3px; padding: 1.4mm 1.5mm; border-bottom: 1.2px solid #9aa7bd; }
+  td { padding: 1.5mm 1.5mm; border-bottom: 0.5px solid #d6dbe4; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f9fc; }
+  .c-box { width: 6mm; text-align: center; }
+  .c-no  { width: 6mm; text-align: center; color: #888; font-size: 7.6pt; }
+  .c-qty { width: 11mm; text-align: center; font-weight: 600; }
+  .c-inr { width: 14mm; text-align: right; font-variant-numeric: tabular-nums; }
+  .c-pin { width: 26mm; font-family: Consolas, monospace; font-size: 7.9pt; }
+  .c-ver { width: 52mm; font-size: 7.9pt; color: #444; }
+  .box { width: 3.9mm; height: 3.9mm; border: 1.05px solid #333; display: inline-block; border-radius: 1px; }
+  .pn { font-family: Consolas, monospace; font-weight: 700; font-size: 8.1pt; }
+  .tot td { background: #e8f3ec !important; font-weight: 700; border-top: 1.1px solid #14532d; }
+  .warn { background: #fff4f4; border-left: 3.5px solid #c0392b; padding: 2.4mm 3mm; margin: 2.5mm 0; border-radius: 2px; }
+  .info { background: #f2f7ff; border-left: 3.5px solid #2c5aa0; padding: 2.4mm 3mm; margin: 2.5mm 0; border-radius: 2px; }
+  .good { background: #f2faf3; border-left: 3.5px solid #218739; padding: 2.4mm 3mm; margin: 2.5mm 0; border-radius: 2px; }
+  .hdr { border: 1.5px solid #14304f; border-radius: 3px; padding: 4mm; margin-bottom: 4mm; }
+  .kpi { display: flex; gap: 3mm; margin-top: 3.5mm; }
+  .kpi div { flex: 1; border: 1px solid #c3ccd9; border-radius: 3px; padding: 2mm; text-align: center; }
+  .kpi b { display: block; font-size: 13pt; color: #14304f; }
+  .kpi span { font-size: 6.9pt; text-transform: uppercase; letter-spacing: 0.3px; color: #666; }
+  code { font-family: Consolas, monospace; background: #eef1f6; padding: 0 1mm; border-radius: 2px; font-size: 8pt; }
+  .no { color: #c0392b; font-weight: 700; font-size: 7.6pt; }
+  .sig { margin-top: 5mm; border-top: 0.8px solid #999; padding-top: 2mm; font-size: 7.6pt; color: #666; }
+  ul { margin: 1.4mm 0 1.8mm 0; padding-left: 5mm; } li { margin-bottom: 1mm; }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>NETRA — Master Items List</h1>
+  <div class="sub">Build A · every item in one place — what to buy, when to buy it, where it wires, and how to check it at the counter</div>
+  <div class="kpi">
+    <div><b>21</b><span>items to buy</span></div>
+    <div><b>₹4,565</b><span>total</span></div>
+    <div><b>3</b><span>purchase stages</span></div>
+    <div><b>6</b><span>add back later</span></div>
+    <div><b>12</b><span>cut, replaced free</span></div>
+    <div><b>7</b><span>do not substitute</span></div>
+  </div>
+</div>
+
+<div class="info">
+<b>How to read this.</b> One row per item, in the order you buy them. <b>Qty</b> already
+includes spares. <b>Stage</b> is the shopping trip it belongs to — Stage 0 is free and
+comes first. <b>Pin</b> is the MCU signal it wires to, so you can check nothing is
+missing. <b>Verify</b> is what to test the same day, with nothing but a multimeter.
+</div>
+
+<h2>Stage 0 — ₹0 · buy nothing</h2>
+<div class="good">
+The whole software stack, video analytics, the ICCC console, incidents and the
+gate-release capacity forecast run on your PC with <b>no hardware at all</b>. 166
+automated tests and a 20/20 end-to-end smoke test pass before a single item below is
+purchased. Prove this first — after it, every fault has exactly one possible home.
+</div>
+
+<h2 class="s2">Stage 2 — ₹790 · power and measurement</h2>
+<table>
+<thead><tr><th class="c-box">✓</th><th class="c-no">#</th><th>Item · part number</th><th>Specification</th>
+<th class="c-qty">Qty</th><th class="c-pin">Where</th><th class="c-inr">₹</th><th class="c-ver">Verify the same day</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">1</td>
+<td><b>Digital multimeter</b><br><span class="no">NOT OPTIONAL</span></td><td>Any model that reads DC volts</td>
+<td class="c-qty">1</td><td class="c-pin">—</td><td class="c-inr">450</td>
+<td class="c-ver">Reads a known battery correctly</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">2</td>
+<td><b>Power adapter</b></td><td>12 V <b>5 A</b> regulated, 5.5 × 2.1 mm barrel<br><b>₹0 if you own any regulated 12 V ≥ 1.5 A</b></td>
+<td class="c-qty">1</td><td class="c-pin">supply</td><td class="c-inr">300</td>
+<td class="c-ver">Meter reads 12 V ± 0.5 with no load</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">3</td>
+<td><b>Fuse holder + fuses</b></td><td>Inline 5 × 20 mm holder, 2 A slow-blow</td>
+<td class="c-qty">1 + 3</td><td class="c-pin">12 V in</td><td class="c-inr">40</td>
+<td class="c-ver">Continuity through holder and fuse</td></tr>
+
+<tr class="tot"><td colspan="6">STAGE 2 SUBTOTAL — cumulative ₹790</td><td class="c-inr">790</td><td></td></tr>
+</tbody></table>
+
+<h2 class="s3">Stage 3 — ₹1,155 · loads, wiring and passives</h2>
+<p style="margin:1.5mm 0">Everything except the board. Every item here is testable by hand — that is why it is safe to buy before the MCU.</p>
+<table>
+<thead><tr><th class="c-box">✓</th><th class="c-no">#</th><th>Item · part number</th><th>Specification</th>
+<th class="c-qty">Qty</th><th class="c-pin">Where</th><th class="c-inr">₹</th><th class="c-ver">Verify the same day</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">4</td>
+<td><b>Relay module</b></td><td>4-channel SPDT 10 A, opto-isolated, <b>5 V coil</b>, flyback fitted, JD-VCC jumper</td>
+<td class="c-qty">1</td><td class="c-pin">IN1←PB1<br>IN2←PB10</td><td class="c-inr">280</td>
+<td class="c-ver">VCC/GND from a USB charger, touch IN1 to GND — it clicks</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">5</td>
+<td><b>MOSFET</b><br><span class="pn">IRLB8721</span> / <span class="pn">IRLZ44N</span><br><span class="no">DO NOT SUBSTITUTE</span></td>
+<td>Logic-level N-channel, TO-220. <b>IRL prefix, never IRF</b></td>
+<td class="c-qty">2</td><td class="c-pin">gate ← PA6</td><td class="c-inr">80</td>
+<td class="c-ver">Gate to 5 V by hand — strip lights fully</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">6</td>
+<td><b>LED strip</b></td><td>5050 warm white, <b>12 V</b>, 60 LED/m — cut to 0.5 m</td>
+<td class="c-qty">0.5 m</td><td class="c-pin">via MOSFET</td><td class="c-inr">100</td>
+<td class="c-ver">Connect straight to 12 V — it lights or it does not</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">7</td>
+<td><b>Resistor assortment</b></td><td>¼ W carbon film box, 20–50 pcs of each value. Must contain <b>220 Ω</b>, <b>10 kΩ</b>, <b>1 kΩ</b></td>
+<td class="c-qty">1 box</td><td class="c-pin">gates, pull-downs</td><td class="c-inr">150</td>
+<td class="c-ver">Meter a few against their colour bands</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">8</td>
+<td><b>Rectifier diode</b><br><span class="pn">1N4007</span></td><td>1 A / 1000 V</td>
+<td class="c-qty">5</td><td class="c-pin">coil flyback</td><td class="c-inr">15</td>
+<td class="c-ver">Diode-test mode — conducts one way only</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">9</td>
+<td><b>Electrolytic capacitor</b></td><td>100 µF / 25 V</td>
+<td class="c-qty">2</td><td class="c-pin">12 V rail</td><td class="c-inr">10</td>
+<td class="c-ver">—</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">10</td>
+<td><b>Reed switch + magnet</b></td><td>NO/NC surface-mount door contact</td>
+<td class="c-qty">1</td><td class="c-pin">PB11 → GND</td><td class="c-inr">40</td>
+<td class="c-ver">Continuity mode, wave the magnet past it</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">11</td>
+<td><b>Push button</b></td><td>Momentary NO tactile, with cap</td>
+<td class="c-qty">4</td><td class="c-pin">PB12 → GND</td><td class="c-inr">20</td>
+<td class="c-ver">Continuity while pressed</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">12</td>
+<td><b>Microswitch</b></td><td>SPDT lever type</td>
+<td class="c-qty">2</td><td class="c-pin">PB13 → GND</td><td class="c-inr">40</td>
+<td class="c-ver">Continuity on both contacts</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">13</td>
+<td><b>Breadboard</b></td><td>830-point solderless</td>
+<td class="c-qty">1</td><td class="c-pin">—</td><td class="c-inr">120</td><td class="c-ver">—</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">14</td>
+<td><b>Jumper wire set</b></td><td>120 pc combined M-M / M-F / F-F, 20 cm</td>
+<td class="c-qty">1 set</td><td class="c-pin">—</td><td class="c-inr">150</td><td class="c-ver">—</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">15</td>
+<td><b>Hook-up wire</b></td><td><b>22 AWG</b> stranded, red and black</td>
+<td class="c-qty">small</td><td class="c-pin">12 V runs</td><td class="c-inr">80</td><td class="c-ver">—</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">16</td>
+<td><b>Screw terminal blocks</b></td><td>2-way, 5 mm pitch</td>
+<td class="c-qty">4</td><td class="c-pin">—</td><td class="c-inr">40</td><td class="c-ver">—</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">17</td>
+<td><b>Barrel jack adapter</b></td><td>Female 5.5 × 2.1 mm to screw terminal</td>
+<td class="c-qty">2</td><td class="c-pin">supply</td><td class="c-inr">30</td><td class="c-ver">—</td></tr>
+
+<tr class="tot"><td colspan="6">STAGE 3 SUBTOTAL — cumulative ₹1,945</td><td class="c-inr">1,155</td><td></td></tr>
+</tbody></table>
+
+<h2 class="s4">Stage 4 — ₹2,620 · the board and the bus</h2>
+<table>
+<thead><tr><th class="c-box">✓</th><th class="c-no">#</th><th>Item · part number</th><th>Specification</th>
+<th class="c-qty">Qty</th><th class="c-pin">Where</th><th class="c-inr">₹</th><th class="c-ver">Verify the same day</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">18</td>
+<td><b>STM32 dev board</b><br><span class="pn">NUCLEO-L476RG</span><br><span class="no">DO NOT SUBSTITUTE</span></td>
+<td>Genuine ST. STM32L476RGT3, 80 MHz, 1 MB flash, 128 KB SRAM, on-board ST-LINK/V2-1.
+Same silicon as the production controller</td>
+<td class="c-qty">1</td><td class="c-pin">—</td><td class="c-inr">2,200</td>
+<td class="c-ver"><b>Flash it and confirm LD2 blinks.</b> That proves MCU, regulator, ST-LINK and cable at once</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">19</td>
+<td><b>RS-485 transceiver</b><br><span class="pn">MAX3485</span></td><td>3.3 V module. If only 5 V MAX485 is available, add a 1 kΩ in series with RO</td>
+<td class="c-qty">1</td><td class="c-pin">DI←PA9<br>RO→PA10<br>DE+RE←PA12</td><td class="c-inr">80</td>
+<td class="c-ver">Modbus register 0x0101 uptime increments</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">20</td>
+<td><b>USB ↔ RS-485 dongle</b></td><td>CH340 or FTDI</td>
+<td class="c-qty">1</td><td class="c-pin">to PC</td><td class="c-inr">280</td>
+<td class="c-ver">Enumerates as a COM port when plugged in</td></tr>
+
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">21</td>
+<td><b>Micro-USB cable</b></td><td><b>Data</b> cable, not charge-only<br><b>₹0 if you own a known-good one</b></td>
+<td class="c-qty">1</td><td class="c-pin">ST-LINK</td><td class="c-inr">60</td>
+<td class="c-ver">The board appears as a drive / ST-LINK device</td></tr>
+
+<tr class="tot"><td colspan="6">STAGE 4 SUBTOTAL — cumulative ₹4,565</td><td class="c-inr">2,620</td><td></td></tr>
+<tr class="tot"><td colspan="6">GRAND TOTAL — 21 line items</td><td class="c-inr">4,565</td><td></td></tr>
+</tbody></table>
+
+<h2 class="add">Add back later — in this order</h2>
+<table>
+<thead><tr><th class="c-box">✓</th><th>Add</th><th>Part</th><th class="c-inr">₹</th><th>What it unlocks</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td><b>1 ·</b> Current sensor + divider</td><td><span class="pn">ACS712-05B</span> + 2 × 10 kΩ 1 %</td><td class="c-inr">180</td>
+<td>Energy metering and dead-lamp detection — the cheapest whole feature. Set <code>METER_MODE = METER_MODE_DC</code>, <code>CT_AMPS_PER_VOLT = 10.81f</code></td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>2 ·</b> More lighting channels</td><td>1.5 m LED strip + 2 MOSFETs</td><td class="c-inr">370</td>
+<td>All four channels, three dimmable. Now the 5 A supply earns its keep</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>3 ·</b> Solenoid strike</td><td>12 V DC electric strike, ≈0.6 A</td><td class="c-inr">400</td>
+<td>A physically actuating gate instead of an LED. <b>Fit the 1N4007 first</b></td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>4 ·</b> Dedicated camera</td><td>USB webcam, <span class="pn">C270</span> class</td><td class="c-inr">850</td>
+<td>Better live camera and face recognition, if your laptop's is poor</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>5 ·</b> Multi-camera</td><td>2 × <span class="pn">ESP32-CAM</span> + <span class="pn">ESP32-CAM-MB</span> + <span class="pn">LM2596</span> + 470 µF</td><td class="c-inr">1,180</td>
+<td>Genuine multi-zone operation. Note: 3 streams cost ~3× the CPU of 1</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>6 ·</b> Acoustic array</td><td>4 × <span class="pn">MP34DT05</span> + 4 × 100 nF</td><td class="c-inr">1,830</td>
+<td>Scream / glass-break and bearing. <b>Last</b> — returns nothing until a model is trained</td></tr>
+<tr class="tot"><td colspan="3">ADD-BACK TOTAL</td><td class="c-inr">4,810</td><td></td></tr>
+</tbody></table>
+
+<h2 class="cut">Cut from the full build — and what replaces them free</h2>
+<table>
+<thead><tr><th>Cut</th><th class="c-inr">₹ saved</th><th>Free replacement</th></tr></thead>
+<tbody>
+<tr><td>2 × ESP32-CAM + programmer</td><td class="c-inr">1,080</td><td>Replay video files — <code>cv2.VideoCapture</code> takes a file path exactly as it takes a camera</td></tr>
+<tr><td>USB webcam</td><td class="c-inr">850</td><td>Your laptop's built-in camera, <code>source: 0</code></td></tr>
+<tr><td>4 × PDM microphones</td><td class="c-inr">1,800</td><td>Nothing needed — the classifier returns <i>ambient at zero confidence</i> until trained</td></tr>
+<tr><td>Solenoid strike</td><td class="c-inr">400</td><td>An LED + 1 kΩ on the relay contact. The gate state machine is identical</td></tr>
+<tr><td>LM2596 buck × 2</td><td class="c-inr">160</td><td>The Nucleo's own 5 V pin — 140 mA of relay coils, with JP1 open</td></tr>
+<tr><td>470 µF cap, 100 nF × 10, 10 kΩ 1 % pair</td><td class="c-inr">90</td><td>They served only the cameras, mics and current sensor. Buy with the parts they support</td></tr>
+<tr><td>1.5 m LED strip, 3 MOSFETs</td><td class="c-inr">370</td><td>One channel proves the PWM path. Also drops the 12 V load from 2.4 A to 0.6 A</td></tr>
+<tr><td>ACS712-05B</td><td class="c-inr">150</td><td>Deferred, not lost. First thing to add back</td></tr>
+<tr><td>Enclosure, heatsinks, 2nd breadboard, soldering iron, sundries</td><td class="c-inr">1,500</td><td>Bench build. Ask for modules with headers pre-soldered</td></tr>
+<tr class="tot"><td>TOTAL CUT</td><td class="c-inr">6,400</td><td>No software capability lost</td></tr>
+</tbody></table>
+
+<h2>Never substitute these seven</h2>
+<table>
+<thead><tr><th>Part</th><th>They will offer</th><th>Why it fails</th></tr></thead>
+<tbody>
+<tr><td><span class="pn">NUCLEO-L476RG</span></td><td>Blue Pill / STM32F103, generic STM32</td><td>No DFSDM, 20 KB SRAM against 128 KB, no FPU. The firmware cannot run at all</td></tr>
+<tr><td><span class="pn">IRLB8721</span> / <span class="pn">IRLZ44N</span></td><td>IRF520, IRF540</td><td>Gate threshold above 3.3 V — runs hot, half-on, eventually fails short</td></tr>
+<tr><td>Relay module, <b>5 V coil</b>, opto-isolated</td><td>12 V coil, or non-isolated</td><td>Will not energise from the logic rail; non-isolated puts switching noise on your ground</td></tr>
+<tr><td><span class="pn">MP34DT05</span> (when you buy them)</td><td>MAX9814, INMP441</td><td>Analog and I²S. The MCU reads PDM through DFSDM — neither produces a signal</td></tr>
+<tr><td><span class="pn">ACS712-05B</span> (when you buy it)</td><td>20 A or 30 A version, or an SCT-013 CT</td><td>4–6× less sensitive; and a current transformer cannot measure DC at all</td></tr>
+<tr><td>Regulated 12 V supply</td><td>Unregulated "12 V" adapter</td><td>Sits near 17 V unloaded — above the relay coil and LED strip ratings</td></tr>
+<tr><td><b>Data</b> micro-USB cable</td><td>Charge-only cable</td><td>Powers the board but cannot flash it. Hours lost to a ₹60 part</td></tr>
+</tbody></table>
+
+<div class="warn">
+<b>Three rules that decide whether the hardware survives first power-up.</b>
+<ul>
+  <li><b>Set the supply to 12 V and confirm on the meter</b> before anything is connected to the rail.</li>
+  <li><b>One common ground</b> — supply, Nucleo, relay board and MOSFET source bonded to a single point.</li>
+  <li><b>1N4007 across any coil</b> you fit, cathode to +12 V, before it is ever energised.</li>
+</ul>
+</div>
+
+<div class="sig">
+Build A · prices indicative INR, August 2026 retail — verify at the counter ·
+Pins authoritative from <code>firmware/Inc/netra_config.h</code> ·
+Companion documents: <b>NETRA_Technical_Manual.pdf</b> (wiring and setup),
+<b>NETRA_BOM_and_Pricing.pdf</b> (this list plus staging and full BOM)
+</div>
+
+</body>
+</html>

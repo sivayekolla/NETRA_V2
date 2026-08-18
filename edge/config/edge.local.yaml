@@ -1,0 +1,175 @@
+# NETRA-3 edge node — LOCAL TEST configuration.
+#
+# Differences from edge.yaml (the on-site config):
+#   - cameras point at MediaMTX on the host instead of real RTSP cameras
+#   - real broker credentials instead of CHANGEME placeholders
+#   - detector uses the stock yolov8s.pt (ultralytics downloads it on first
+#     run); no TensorRT engine, since this is CPU
+#   - homographies and tripwire coordinates are rescaled for the 640px test
+#     streams. The originals in edge.yaml assume 2560x1440 / 1920x1080 inputs;
+#     left unscaled, every pixel coordinate lands in the wrong place.
+#
+# These remain bench placeholders, so SPEED and FLOW figures are indicative
+# only. Density is head_count / zone_area_sqm (see pipeline.py ZONE_AREA_SQM)
+# and does not depend on the homography, so head counts are meaningful.
+
+node:
+  device_id: EDGE-01
+  site_id: NETRA-3-DEMO
+  target_fps: 12
+  # Mandatory here: MediaMTX runs on the host and the node in a container.
+  rtsp_transport: tcp
+
+mqtt:
+  host: mosquitto
+  port: 8883
+  username: netra_edge
+  password: netra_local_mqtt_pw
+  tls: true
+  ca_cert: /certs/ca.crt
+
+api:
+  # Unused while frs.enabled is false — only FaceWorker authenticates.
+  # Note: an `@netra.local` address cannot be registered, because the
+  # backend's EmailStr rejects the reserved .local TLD.
+  base_url: http://backend:8000
+  email: edge@netra.io
+  password: CHANGEME_edge_password
+
+detector:
+  # Bare filename so ultralytics fetches the stock weights on first run.
+  weights: yolov8s.pt
+  conf_threshold: 0.35
+  iou_threshold: 0.50
+  stride: 2
+  classes:
+    person: 0
+    backpack: 24
+    handbag: 26
+    suitcase: 28
+
+tracker:
+  track_high_thresh: 0.50
+  track_low_thresh: 0.10
+  new_track_thresh: 0.60
+  track_buffer: 30
+  match_thresh: 0.80
+
+analytics:
+  metrics_interval: 1.0
+  flow_window: 5.0
+
+  stampede:
+    density_threshold: 3.0
+    speed_stall_mps: 0.25
+    trend_window_s: 20.0
+    min_head_count: 15
+
+  # Thresholds lowered against edge.yaml: the test clips carry a handful of
+  # walkers, not a concourse, so the on-site crowd minimums would never arm.
+  counter_flow:
+    min_crowd_tracks: 3
+    min_coherence: 0.45
+    min_speed_mps: 0.30
+    angle_threshold_deg: 120
+    confirm_seconds: 2.0
+
+  flow_anomaly:
+    baseline_window_s: 60.0
+    min_baseline_samples: 15
+    speed_drop_ratio: 0.40
+    min_baseline_coherence: 0.45
+    coherence_drop: 0.35
+    min_head_count: 3
+    confirm_seconds: 4.0
+    holdoff_s: 60.0
+
+  loitering:
+    dwell_seconds: 120
+    radius_m: 3.0
+
+  abandoned_object:
+    dwell_seconds: 60
+    min_person_distance_m: 3.0
+
+  fallen_person:
+    aspect_ratio: 1.4
+    confirm_seconds: 3.0
+
+frs:
+  enabled: false
+  camera: CAM-03
+  det_size: [640, 640]
+  min_face_px: 60
+  min_quality: 0.45
+  reprobe_seconds: 5.0
+
+# Off by default on the bench: with no RS-485 adapter present the module
+# logs that it cannot open the port and stops, which is noise during a
+# camera-only test. Set enabled: true and fix the port when the Nucleo is
+# wired up — on Windows this is a COM port, e.g. COM5.
+fieldbus:
+  enabled: false
+  device_id: MCU-01
+  gate_id: GATE-01
+  port: COM5
+  baudrate: 115200
+  slave_id: 1
+  timeout: 0.5
+  poll_interval: 1.0
+
+clips:
+  pre_seconds: 10
+  post_seconds: 10
+  output_dir: /tmp/netra/clips
+
+health:
+  interval_seconds: 10
+
+cameras:
+  # 640x360 (was 2560x1440) — homography columns 1 and 2 scaled x4,
+  # tripwire pixels divided by 4.
+  - id: CAM-01
+    zone_id: 1
+    role: flow
+    source: rtsp://host.docker.internal:8554/cam1
+    resolution: [640, 360]
+    fps: 30
+    homography: [0.0164, -0.0008, -2.11, 0.0004, 0.0152, -1.42, 0.0000, 0.0036, 1.0]
+    tripwires:
+      - id: TW-1
+        name: Entry line
+        p1: [80, 220]
+        p2: [400, 220]
+        positive_dir: south
+    restricted: []
+
+  # 640x480 (was 2560x1440) — non-uniform: x scaled x4, y scaled x3.
+  - id: CAM-02
+    zone_id: 2
+    role: density
+    source: rtsp://host.docker.internal:8554/cam2
+    resolution: [640, 480]
+    fps: 30
+    homography: [0.0132, 0.0003, -3.40, -0.0004, 0.0102, -2.85, 0.0000, 0.0018, 1.0]
+    tripwires: []
+    restricted:
+      - id: RZ-1
+        name: Plant room approach
+        polygon: [[495, 207], [600, 207], [600, 393], [495, 393]]
+
+  # 640x360 (was 1920x1080) — uniform x3.
+  - id: CAM-03
+    zone_id: 3
+    role: frs
+    source: rtsp://host.docker.internal:8554/cam3
+    resolution: [640, 360]
+    fps: 30
+    homography: [0.0156, 0.0000, -1.05, 0.0000, 0.0150, -0.88, 0.0000, 0.0033, 1.0]
+    tripwires:
+      - id: TW-2
+        name: Turnstile throat
+        p1: [213, 233]
+        p2: [427, 233]
+        positive_dir: north
+    restricted: []

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NETRA — Staged Purchase Plan</title>
+<style>
+  @page { size: A4; margin: 13mm 11mm 15mm 11mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 9.1pt; color: #111; line-height: 1.35; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2mm 0; letter-spacing: -0.4px; }
+  h2 { font-size: 11.5pt; margin: 6mm 0 2.5mm 0; padding: 1.7mm 2.5mm; background: #14532d; color: #fff; border-radius: 2px; }
+  h2.s0 { background: #14304f; } h2.s2 { background: #1d4ed8; }
+  h2.s3 { background: #b45309; } h2.s4 { background: #7f1d1d; }
+  .sub { color: #555; font-size: 9pt; margin: 0 0 4mm 0; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 2mm; }
+  thead { display: table-header-group; }   /* repeat headers when a table breaks across pages */
+  tr { page-break-inside: avoid; }
+  th { background: #e8ecf3; text-align: left; font-size: 7.9pt; text-transform: uppercase;
+       letter-spacing: 0.3px; padding: 1.5mm 1.7mm; border-bottom: 1.2px solid #9aa7bd; }
+  td { padding: 1.5mm 1.7mm; border-bottom: 0.5px solid #d6dbe4; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f9fc; }
+  .box { width: 4.2mm; height: 4.2mm; border: 1.1px solid #333; display: inline-block; border-radius: 1px; }
+  .c-box { width: 7mm; text-align: center; }
+  .c-inr { width: 18mm; text-align: right; font-variant-numeric: tabular-nums; }
+  .c-qty { width: 12mm; text-align: center; font-weight: 600; }
+  .tot td { background: #e8f3ec !important; font-weight: 700; border-top: 1.2px solid #14532d; }
+  .pn { font-family: Consolas, monospace; font-weight: 700; }
+  code { font-family: Consolas, monospace; background: #eef1f6; padding: 0 1mm; border-radius: 2px; font-size: 8.5pt; }
+  .warn { background: #fff4f4; border-left: 3.5px solid #c0392b; padding: 2.5mm 3mm; margin: 2.5mm 0; border-radius: 2px; }
+  .info { background: #f2f7ff; border-left: 3.5px solid #2c5aa0; padding: 2.5mm 3mm; margin: 2.5mm 0; border-radius: 2px; }
+  .good { background: #f2faf3; border-left: 3.5px solid #218739; padding: 2.5mm 3mm; margin: 2.5mm 0; border-radius: 2px; }
+  .hdr { border: 1.5px solid #14532d; border-radius: 3px; padding: 4mm; margin-bottom: 4mm; }
+  .kpi { display: flex; gap: 3mm; margin-top: 3.5mm; }
+  .kpi div { flex: 1; border: 1px solid #c3ccd9; border-radius: 3px; padding: 2mm; text-align: center; }
+  .kpi b { display: block; font-size: 13pt; color: #14532d; }
+  .kpi span { font-size: 7pt; text-transform: uppercase; letter-spacing: 0.3px; color: #666; }
+  .fig { margin: 3mm 0 4mm 0; page-break-inside: avoid; }
+  .fig svg { width: 100%; height: auto; display: block; }
+  .cap { font-size: 8pt; color: #555; margin-top: 1.2mm; font-style: italic; }
+  ul, ol { margin: 1.5mm 0 2mm 0; padding-left: 5mm; }
+  li { margin-bottom: 1.1mm; }
+  .pagebreak { page-break-before: always; }
+  .sig { margin-top: 5mm; border-top: 0.8px solid #999; padding-top: 2mm; font-size: 7.8pt; color: #666; }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>NETRA — Staged Purchase Plan</h1>
+  <div class="sub">Build A (Reduced BOM) restaged so the development board is bought <b>last</b> — and nothing you buy before it sits idle or untested</div>
+  <div class="kpi">
+    <div><b>₹0</b><span>stage 0</span></div>
+    <div><b>₹790</b><span>stage 2</span></div>
+    <div><b>₹1,155</b><span>stage 3</span></div>
+    <div><b>₹2,620</b><span>stage 4</span></div>
+    <div><b>₹4,565</b><span>total</span></div>
+    <div><b>3</b><span>shop trips</span></div>
+  </div>
+</div>
+
+<div class="good">
+<b>Why this works.</b> The NUCLEO-L476RG is ₹2,200 — <b>48 % of the whole build in a
+single item</b>. Everything that makes NETRA a project rather than a circuit — the
+detection pipeline, tracking, crowd density, the stampede-precursor engine, incidents,
+the ICCC console and the gate-release capacity forecast — runs on your PC with
+<b>no board at all</b>. So the board is the last thing you need, not the first.
+</div>
+
+<div class="fig">
+<svg viewBox="0 0 820 150" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#555"/></marker></defs>
+  <style>
+    .t{font:bold 10.5px 'Segoe UI';fill:#fff}
+    .v{font:bold 11px 'Segoe UI';fill:#fff}
+    .l{stroke:#555;stroke-width:1.5;fill:none;marker-end:url(#ar)}
+    .cap2{font:8.5px 'Segoe UI';fill:#333}
+  </style>
+  <rect x="6" y="20" width="180" height="52" rx="4" fill="#14304f"/>
+  <text class="t" x="18" y="42">STAGE 0 · software</text><text class="v" x="18" y="60">₹0</text>
+  <line class="l" x1="186" y1="46" x2="208" y2="46"/>
+  <rect x="208" y="20" width="170" height="52" rx="4" fill="#1d4ed8"/>
+  <text class="t" x="220" y="42">STAGE 2 · power</text><text class="v" x="220" y="60">₹790</text>
+  <line class="l" x1="378" y1="46" x2="400" y2="46"/>
+  <rect x="400" y="20" width="186" height="52" rx="4" fill="#b45309"/>
+  <text class="t" x="412" y="42">STAGE 3 · loads &amp; wiring</text><text class="v" x="412" y="60">₹1,155</text>
+  <line class="l" x1="586" y1="46" x2="608" y2="46"/>
+  <rect x="608" y="20" width="206" height="52" rx="4" fill="#7f1d1d"/>
+  <text class="t" x="620" y="42">STAGE 4 · the board</text><text class="v" x="620" y="60">₹2,620</text>
+
+  <text class="cap2" x="6" y="94">whole software stack</text>
+  <text class="cap2" x="6" y="108">video analytics, console,</text>
+  <text class="cap2" x="6" y="122">incidents, capacity forecast</text>
+  <text class="cap2" x="208" y="94">set and verify 12 V,</text>
+  <text class="cap2" x="208" y="108">the meter you need</text>
+  <text class="cap2" x="208" y="122">before any power work</text>
+  <text class="cap2" x="400" y="94">every load hand-tested</text>
+  <text class="cap2" x="400" y="108">without an MCU —</text>
+  <text class="cap2" x="400" y="122">relay clicks, strip lights</text>
+  <text class="cap2" x="608" y="94">the moment it all becomes</text>
+  <text class="cap2" x="608" y="108">a system: firmware, Modbus,</text>
+  <text class="cap2" x="608" y="122">dimming, gate, inputs</text>
+</svg>
+<div class="cap">Cost accumulates left to right. Cumulative: ₹0 → ₹790 → ₹1,945 → ₹4,565.</div>
+</div>
+
+<h2 class="s0">Stage 0 — ₹0 · the software, and most of the project</h2>
+<p style="margin:1.5mm 0">Buy nothing. You need only the PC you already have.</p>
+<table>
+<thead><tr><th class="c-box">✓</th><th>Do this</th><th>You end up with</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td><code>docker compose up -d</code></td><td>Backend, TimescaleDB, MQTT, MinIO, Qdrant, ICCC console — 11 containers</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td>Point the edge pipeline at a recorded video file</td><td>Person detection, tracking, crowd density, flow, stampede-precursor rules</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td>Watch the console</td><td>Live incidents with SOP cards, zone density charts</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td>Call <code>/crowd/forecast</code></td><td>The gate-release capacity model — verdict, safe cohort, reasons</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><code>python -m pytest</code> in <code>backend/</code> and <code>edge/</code></td><td>166 automated tests passing</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><code>python tools\smoke_test.py --simulate 90</code></td><td>20 / 20 end-to-end checks</td></tr>
+<tr class="tot"><td colspan="2">STAGE 0 TOTAL</td><td class="c-inr">₹0</td></tr>
+</tbody>
+</table>
+<div class="info">
+<b>Do not skip past this.</b> It is free, it is most of the project, and it is the only
+state in which you can prove the software independently. Once wires exist, every fault
+has two possible homes.
+</div>
+
+<h2 class="s2">Stage 2 — ₹790 · power and measurement</h2>
+<p style="margin:1.5mm 0">Three items. Both of the first two are useful on their own and neither depends on the board.</p>
+<table>
+<thead><tr><th class="c-box">✓</th><th>Item</th><th>Spec</th><th class="c-qty">Qty</th><th class="c-inr">₹</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Digital multimeter</b></td><td>Any, must read DC volts. <span style="color:#c0392b"><b>Buy this before anything electrical</b></span></td><td class="c-qty">1</td><td class="c-inr">450</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Power adapter</b></td><td>12 V <b>5 A</b> regulated, 5.5 × 2.1 mm barrel<br><span style="color:#14532d"><b>₹0 if you own any regulated 12 V ≥ 1.5 A</b></span></td><td class="c-qty">1</td><td class="c-inr">300</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Fuse holder + fuses</b></td><td>Inline 5 × 20 mm + 2 A slow-blow</td><td class="c-qty">1+3</td><td class="c-inr">40</td></tr>
+<tr class="tot"><td colspan="4">STAGE 2 TOTAL — cumulative ₹790</td><td class="c-inr">790</td></tr>
+</tbody>
+</table>
+<p style="margin:1.5mm 0"><b>Verify now:</b> the adapter reads 12 V ± 0.5 on the meter under no load, and the fuse holder has continuity. That is the whole stage.</p>
+
+<h2 class="s3">Stage 3 — ₹1,155 · loads, wiring and passives</h2>
+<p style="margin:1.5mm 0">Everything except the board. <b>Each of these can be tested by hand, with no MCU</b> — which is the reason it is safe to buy them first.</p>
+<table>
+<thead><tr><th class="c-box">✓</th><th>Item</th><th>Spec</th><th class="c-qty">Qty</th><th class="c-inr">₹</th><th>Test it without the board</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Relay module</b></td><td>4-ch, opto-isolated, <b>5 V coil</b></td><td class="c-qty">1</td><td class="c-inr">280</td><td>Feed VCC/GND from any USB charger, touch IN1 to GND — it should click</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>MOSFET</b></td><td><span class="pn">IRLB8721</span> / <span class="pn">IRLZ44N</span></td><td class="c-qty">2</td><td class="c-inr">80</td><td>Tie the gate to 5 V by hand — the strip should light fully</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>LED strip</b></td><td>5050, 12 V, 0.5 m</td><td class="c-qty">0.5 m</td><td class="c-inr">100</td><td>Connect straight to 12 V. It lights or it does not</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Resistor assortment</b></td><td>¼ W box, 20–50 of each value</td><td class="c-qty">1</td><td class="c-inr">150</td><td>Meter a few against their colour bands</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Diode</b></td><td><span class="pn">1N4007</span></td><td class="c-qty">5</td><td class="c-inr">15</td><td>Diode-test mode: conducts one way only</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Electrolytic cap</b></td><td>100 µF / 25 V</td><td class="c-qty">2</td><td class="c-inr">10</td><td>—</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Reed switch + magnet</b></td><td>NO/NC door contact</td><td class="c-qty">1</td><td class="c-inr">40</td><td>Continuity mode, wave the magnet past it</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Push button</b></td><td>Momentary NO tactile</td><td class="c-qty">4</td><td class="c-inr">20</td><td>Continuity while pressed</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Microswitch</b></td><td>SPDT lever</td><td class="c-qty">2</td><td class="c-inr">40</td><td>Continuity, both contacts</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Breadboard</b></td><td>830-point</td><td class="c-qty">1</td><td class="c-inr">120</td><td>—</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Jumper set</b></td><td>120 pc M-M / M-F / F-F</td><td class="c-qty">1</td><td class="c-inr">150</td><td>—</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Hook-up wire</b></td><td>22 AWG, red + black</td><td class="c-qty">small</td><td class="c-inr">80</td><td>—</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Screw terminals</b></td><td>2-way, 5 mm pitch</td><td class="c-qty">4</td><td class="c-inr">40</td><td>—</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Barrel jack adapter</b></td><td>Female to screw terminal</td><td class="c-qty">2</td><td class="c-inr">30</td><td>—</td></tr>
+<tr class="tot"><td colspan="4">STAGE 3 TOTAL — cumulative ₹1,945</td><td class="c-inr">1,155</td><td></td></tr>
+</tbody>
+</table>
+
+<div class="good">
+<b>By the end of Stage 3 you can build and prove the entire power and load side.</b> A
+12 V rail on a fused, star-grounded breadboard; an LED strip that lights; a relay that
+clicks; three switches that read correctly on a meter. The only thing missing is
+something to command them — which is Stage 4.
+</div>
+
+<h2 class="s4">Stage 4 — ₹2,620 · the board and the bus</h2>
+<p style="margin:1.5mm 0">The last purchase, and the moment the pile of parts becomes a system.</p>
+<table>
+<thead><tr><th class="c-box">✓</th><th>Item</th><th>Spec</th><th class="c-qty">Qty</th><th class="c-inr">₹</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td><b>STM32 dev board</b><br><span style="color:#c0392b;font-size:8pt"><b>NO SUBSTITUTE</b></span></td><td><span class="pn">NUCLEO-L476RG</span>, genuine ST. Same silicon as the production controller — DFSDM for the microphones, 128 KB SRAM, Cortex-M4F, on-board ST-LINK</td><td class="c-qty">1</td><td class="c-inr">2,200</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>RS-485 transceiver</b></td><td><span class="pn">MAX3485</span> module, 3.3 V</td><td class="c-qty">1</td><td class="c-inr">80</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>USB ↔ RS-485 dongle</b></td><td>CH340 or FTDI</td><td class="c-qty">1</td><td class="c-inr">280</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>Micro-USB cable</b></td><td><b>Data</b> cable, not charge-only<br><span style="color:#14532d"><b>₹0 if you own a known-good one</b></span></td><td class="c-qty">1</td><td class="c-inr">60</td></tr>
+<tr class="tot"><td colspan="4">STAGE 4 TOTAL — cumulative ₹4,565</td><td class="c-inr">2,620</td></tr>
+</tbody>
+</table>
+
+<div class="warn">
+<b>Test the board the day it arrives.</b> This is the one honest cost of buying it last —
+it is the most expensive item and it arrives with the least time left on any return
+window. Flash the firmware and confirm <b>LD2 blinks</b> before you do anything else. That
+single check proves the MCU, the regulator, the ST-LINK and the USB cable in one go.
+</div>
+
+<h2>Every item, by stage</h2>
+<table>
+<thead><tr><th>Stage</th><th>Items</th><th class="c-inr">Cost</th><th class="c-inr">Cumulative</th><th>What it unlocks</th></tr></thead>
+<tbody>
+<tr><td><b>0</b></td><td>none</td><td class="c-inr">₹0</td><td class="c-inr">₹0</td><td>The whole software stack, video analytics, console, capacity forecast, 166 tests</td></tr>
+<tr><td><b>2</b></td><td>3</td><td class="c-inr">₹790</td><td class="c-inr">₹790</td><td>A verified 12 V supply and the meter every later step depends on</td></tr>
+<tr><td><b>3</b></td><td>14</td><td class="c-inr">₹1,155</td><td class="c-inr">₹1,945</td><td>Every load and input, each hand-tested without an MCU</td></tr>
+<tr><td><b>4</b></td><td>4</td><td class="c-inr">₹2,620</td><td class="c-inr">₹4,565</td><td>Firmware, Modbus RTU, PWM dimming, gate state machine, interrupts</td></tr>
+<tr class="tot"><td>TOTAL</td><td>21</td><td class="c-inr">₹4,565</td><td class="c-inr"></td><td>Complete Build A</td></tr>
+</tbody>
+</table>
+
+<h2>Three honest notes</h2>
+
+<div class="warn">
+<b>1 · The risk you are accepting.</b> Buying peripherals before the board means they sit
+unproven for a while. Stage 3 is arranged so every item is hand-testable with a
+multimeter and 12 V, which removes most of that risk — but not all of it. Keep receipts,
+and test each item the day you buy it rather than the day you wire it.
+</div>
+
+<div class="info">
+<b>2 · If the money stops after Stage 3</b>, you still have a working NETRA installation —
+the whole software platform with video analytics, incidents and the capacity forecast —
+plus a tested bench power rail. What you would not have is the field controller. That is
+a far better position than owning a board and nothing to connect it to.
+</div>
+
+<div class="good">
+<b>3 · If you can somehow afford only one stage, make it Stage 0.</b> It is free. It is
+the detection pipeline, the console, the incident system and the crowd capacity model —
+the parts of this project that are genuinely novel. The hardware demonstrates it; it is
+not what makes it work.
+</div>
+
+<h2>After Stage 4 — the add-back order</h2>
+<table>
+<thead><tr><th class="c-box">✓</th><th>Add</th><th class="c-inr">₹</th><th>Unlocks</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td><span class="pn">ACS712-05B</span> + 2 × 10 kΩ 1 %</td><td class="c-inr">180</td><td>Energy metering and dead-lamp detection — the cheapest whole feature available. Set <code>METER_MODE = METER_MODE_DC</code></td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td>1.5 m LED strip + 2 MOSFETs</td><td class="c-inr">370</td><td>All four lighting channels. Now the 5 A supply earns its keep</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td>12 V solenoid strike</td><td class="c-inr">400</td><td>A physically actuating gate instead of an LED</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td>USB webcam</td><td class="c-inr">850</td><td>A dedicated live camera, if your laptop's is poor</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td>2 × ESP32-CAM + programmer + LM2596</td><td class="c-inr">1,180</td><td>Genuine multi-camera operation</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td>4 × <span class="pn">MP34DT05</span> + 100 nF</td><td class="c-inr">1,830</td><td>Acoustics. <b>Last</b> — it returns nothing until a model is trained</td></tr>
+</tbody>
+</table>
+
+<div class="sig">
+Restaged from the Reduced BOM. Prices indicative INR, August 2026 retail — verify at the counter.
+Line-item count is <b>21</b> (20 components plus the multimeter, which is a tool).
+Companion documents: <b>NETRA_Master_Items_List.pdf</b>, <b>NETRA_Technical_Manual.pdf</b>.
+</div>
+
+</body>
+</html>

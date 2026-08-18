@@ -1,0 +1,52 @@
+Sl,Category,Item,Specification,Qty,Unit Cost INR,Total INR,Indigenous Vendor Options,Notes
+1,Field — Vision,Corridor flow camera,4MP bullet IP PoE H.265 2.8mm IR 40m IP66 ONVIF-S,1,9500,9500,CP PLUS / Sparsh CCTV / Matrix Comsec / Prama,CAM-01 Z-ENTRY. Make in India model
+2,Field — Vision,Overhead density camera,4MP dome IP PoE H.265 IP66 ceiling 4-6m ONVIF-S,1,11500,11500,CP PLUS / Sparsh CCTV / Matrix Comsec,CAM-02 Z-CONCOURSE
+3,Field — Vision,Gate / FRS camera,2MP IP PoE 1080p60 WDR 120dB fixed 2.8mm,1,13500,13500,Matrix Comsec / Sparsh CCTV,CAM-03 Z-GATE. WDR essential against backlit doorway
+4,Field — Vision,Camera junction box,IP66 polycarbonate with RJ45 surge arrestor,3,900,2700,Local fabrication,One per camera
+5,Field — Vision,Camera mounting bracket,Wall / ceiling pole mount galvanised,3,650,1950,Local fabrication,
+6,Field — Audio,MEMS mic array pod,4x IMP34DT05 PDM 60mm square array weatherised IP65 with screened cable max 1m,1,7800,7800,VVDN / Kaynes / CDAC reference design,"MIC-01. Mount within 1m of MCU-01: PC2 carries a 2.048 MHz PDM clock, not audio. A long run gives plausible audio with corrupt inter-mic timing, so bearings are confident and wrong"
+7,Field — MCU,STM32L476RGT3 controller board,Custom 4-layer rev B: MCU + RS485 + 4ch relay + 4x CT + PoE splitter. Min 6mm isolation barrier with routed slot,1,9200,9200,Kaynes Technology / VVDN / Syrma SGS,MCU-01. See docs/10_Firmware_Guide.md and docs/19_Parts_List.md
+8,Field — MCU,STM32L476RGT3 MCU,Cortex-M4F 80MHz 1MB flash 128KB SRAM LQFP64 industrial,2,780,1560,STMicro via Mouser/Element14 India,One spare
+9,Field — MCU,RS-485 transceiver,MAX3485ESA+ half duplex 3.3V 12Mbps ESD protected,2,180,360,Analog Devices via Indian distributor,One spare
+10,Field — MCU,Relay module 4ch,SPDT 10A 250VAC opto-isolated with flyback,1,850,850,Local / Robu.in,Lighting channels 1-4
+11,Field — MCU,Current transformer,SCT-013-005 split core 5A:1V voltage output with internal burden,4,620,2480,YHDC via Indian distributor,"One per lighting channel. NOT the 100A SCT-013-000: channels draw 0.31-0.63A, so a 100A CT reads ~13 ADC counts at 144W and cannot detect a dead lamp. Set CT_AMPS_PER_VOLT=5.0"
+12,Field — MCU,Mains voltage sense transformer,230V:9V 1VA PCB mount isolated,1,340,340,Local,Voltage + zero-cross reference
+13,Field — MCU,Enclosure,IP65 ABS 200x150x100 with DIN rail and tamper switch,1,2200,2200,Local fabrication,Tamper switch wired to PB13
+14,Field — Access,Turnstile / flap barrier,Single lane bi-directional 304SS 30 persons/min,1,145000,145000,Godrej Security / Matrix / Essl,GATE-01
+15,Field — Access,Electric strike + door contact,12V fail-safe strike with reed contact and RTE button,1,4800,4800,Godrej / Dorset,Fail-safe per fire strategy
+16,Field — Lighting,LED luminaire 72W,IP65 linear batten 4000K 120lm/W driver must accept PWM dim input 100Hz-1kHz,1,3400,3400,Wipro Lighting / Havells / Syska,"LT-01 Z-ENTRY. NOT 0-10V: firmware emits 1kHz PWM and nothing converts it. A 0-10V fitting switches but never dims. Set RELAY1_RATED_WATTS=72"
+17,Field — Lighting,LED highbay 144W,IP65 4000K 130lm/W driver must accept PWM dim input 100Hz-1kHz,2,6800,13600,Wipro Lighting / Bajaj Electricals,LT-02 LT-03 Z-CONCOURSE. Set RELAY2/3_RATED_WATTS=144
+18,Field — Lighting,LED floodlight 100W,IP66 5000K non-dimmable,1,2900,2900,Havells / Syska,LT-04 Z-GATE. Channel 4 is a bare GPIO and snaps to 0/100 - a dimmable fitting here would never dim. Set RELAY4_RATED_WATTS=100
+18a,Field — MCU,Dim opto-isolators,6N137 or equivalent min 5kV isolation,3,45,135,Element14 / Mouser India,One per dimmable channel. The dim signal crosses the mains isolation barrier and must not be a bare logic output
+18b,Field — MCU,Analog front-end passives,"Mains divider 150k+3.9k 1%, mid-rail bias 2x10k 1%, 10uF coupling and decoupling",1,180,180,Local / Element14,"Mains sense tap and the 1.65V bias every CT input rides on. Set MAINS_SENSE_RATIO to the network actually fitted, then calibrate against a reference meter"
+18c,Network,RS-485 termination and bias,120 ohm x2 termination and 680 ohm x2 fail-safe bias,1,60,60,Local,"60m run at 115200 needs 120R at BOTH ends and bias at ONE end. Without bias the idle line floats and noise decodes as start bits"
+19,Edge,Edge inference node,Jetson Orin Nano 8GB on Indian carrier 256GB NVMe fanless,1,68000,68000,VVDN / Smartron / Kaynes carrier + NVIDIA SoM,EDGE-01. SoM imported
+20,Edge,Edge enclosure,Wall-mount 6U rack with fan and thermostat,1,9500,9500,Valrack / local fabrication,
+21,Network,PoE+ switch,8-port GbE 802.3at 120W managed L2 with 2x SFP,1,18500,18500,Matrix Comsec / Sparsh / Netgear India,3 cameras + spare ports
+22,Network,Cabling,Cat6 UTP 305m box + connectors + patch cords,1,12500,12500,Polycab / Finolex / Sterlite,Lot
+23,Network,RS-485 cable,Shielded twisted pair 2 core 24AWG 100m,1,3200,3200,Polycab / Lapp India,MCU-01 uplink 60m run
+24,Compute,Command-tier server,Tower/2U: Xeon E-2388G or Ryzen 7 / 64GB / 2TB NVMe / 8TB HDD,1,215000,215000,Netweb Technologies / VVDN / Rashi,Runs the whole compose stack
+25,Compute,ICCC operator workstation,i5 16GB dual 24in monitors,1,78000,78000,HCL / Wipro / Zenith,
+26,Display,Wall display,55in 4K commercial panel with mount,1,68000,68000,Vibgyor / local SI,Optional
+27,Power,UPS,2 kVA online double conversion 30 min backup,1,52000,52000,Uniline / Numeric / Vertiv India,Covers edge + server + switch
+28,Power,Distribution and earthing,MCB DB isolated earth pit surge protection,1,42000,42000,Local electrical contractor,Earth resistance under 1 ohm
+29,Infra,Server rack,12U wall mount with PDU and cable manager,1,18000,18000,Valrack / Netrack,
+30,Software,NETRA platform,Backend + ICCC console + edge analytics + FRS + LMS + agent base,1,0,0,In-house development,This repository. Effort in services
+31,Software,Open-source stack,PostgreSQL TimescaleDB Mosquitto MinIO Qdrant Grafana Prometheus,1,0,0,Open source,No licence cost
+32,Services,Site survey and design,Survey drawings BOQ approvals camera placement study,1,45000,45000,In-house,
+33,Services,Installation and commissioning,Mounting cabling termination configuration,1,95000,95000,Local SI under supervision,
+34,Services,Camera calibration,Homography survey per camera + density ground truth validation,1,28000,28000,In-house,Mandatory before acceptance. 2 days
+35,Services,Model training and tuning,Dataset capture annotation INT8 calibration acoustic model,1,120000,120000,In-house AI team,3-4 weeks
+36,Services,Documentation and training,Full doc set plus operator and admin training,1,45000,45000,In-house,
+37,Services,AMC year 1,Comprehensive AMC at 10 percent of hardware,1,88000,88000,Local SI,Optional
+,,,,,,SUBTOTAL,1239715,,Sum of every line item above. The previous figure of 1194840 did not match the line items and was short by 44875
+,,,,,,GST 18 percent,223149,,
+,,,,,,GRAND TOTAL,1462864,,Indicative August 2026 pricing excluding civil works
+,,,,,,,,,
+,,,COST SPLIT,,,,,,
+,,,Hardware and materials,,,818715,,66 percent. Subtotal less services
+,,,Services,,,421000,,34 percent including optional AMC
+,,,Optional items (video wall + AMC),,,156000,,Deduct if not required
+,,,,,,,,,
+,,,ARITHMETIC NOTE,,,,,,
+,,,"The subtotal, GST, grand total and cost split are now computed from the line items. The previous values disagreed with them by 44875 on the subtotal and 65725 on the hardware split. Re-verify after any line change.",,,,,,

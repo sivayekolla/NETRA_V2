@@ -1,0 +1,19 @@
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+ultralytics==8.3.55
+torch==2.5.1
+torchvision==0.20.1
+scipy==1.14.1
+lap==0.5.12
+aiomqtt==2.3.0
+orjson==3.10.13
+pyyaml==6.0.2
+# Modbus RTU master to the STM32 field controller (netra_edge/fieldbus.py).
+pyserial==3.5
+httpx==0.28.1
+pydantic==2.10.4
+psutil==6.1.1
+
+# FRS. insightface pulls onnxruntime; swap in onnxruntime-gpu on Jetson.
+insightface==0.7.3
+onnxruntime==1.20.1

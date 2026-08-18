@@ -1,0 +1,249 @@
+auto/pro-coding
+Error code: 401 - {'error': {'message': '[401]: Model hy3-free is not supported [oc/north-mini-code-free (502), oc/hy3-free (401)]', 'type': 'authentication_error', 'code': 'invalid_api_key'}, 'diagnostics': {'poolSize': 11, 'attempted': 3, 'excluded': [{'provider': 'unknown', 'reason': 'exhausted_connection:opencode'}], 'attemptOrder': [{'provider': 'opencode', 'model': 'oc/big-pickle'}, {'provider': 'opencode', 'model': 'oc/north-mini-code-free'}, {'provider': 'opencode', 'model': 'oc/north-mini-code-free'}, {'provider': 'felo-web', 'model': 'felo/felo-chat'}, {'provider': 'felo-web', 'model': 'felo/felo-search'}, {'provider': 'felo-web', 'model': 'felo/felo-scholar'}, {'provider': 'felo-web', 'model': 'felo/felo-social'}, {'provider': 'felo-web', 'model': 'felo/felo-document'}, {'provider': 'opencode', 'model': 'oc/hy3-free'}], 'terminalReason': '[401]: Model hy3-free is not supported', 'recovery': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}, 'recovery_hint': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}
+
+auto/best-chaos
+'str' object has no attribute 'choices'
+
+auto/chaos
+'str' object has no attribute 'choices'
+
+auto/coding:pro
+Error code: 400 - {'error': {'message': 'Request requires approximately 13 tokens, but every auto-strategy candidate in combo auto/coding:pro has a smaller known context limit', 'type': 'invalid_request_error', 'code': 'context_length_exceeded'}, 'diagnostics': {'poolSize': 0, 'attempted': 0, 'excluded': [], 'attemptOrder': [], 'terminalReason': 'context_length_exceeded'}}
+
+auto/reasoning:pro
+Error code: 400 - {'error': {'message': 'Request requires approximately 13 tokens, but every auto-strategy candidate in combo auto/reasoning:pro has a smaller known context limit', 'type': 'invalid_request_error', 'code': 'context_length_exceeded'}, 'diagnostics': {'poolSize': 0, 'attempted': 0, 'excluded': [], 'attemptOrder': [], 'terminalReason': 'context_length_exceeded'}}
+
+auto/vision
+Error code: 502 - {'error': {'message': '[opencode/mimo-v2.5-free] upstream returned an empty response without usable output [oc/mimo-v2.5-free (502)]', 'type': 'server_error', 'code': 'bad_gateway'}, 'diagnostics': {'poolSize': 1, 'attempted': 1, 'excluded': [], 'attemptOrder': [{'provider': 'opencode', 'model': 'oc/mimo-v2.5-free'}, {'provider': 'opencode', 'model': 'oc/mimo-v2.5-free'}], 'terminalReason': '[opencode/mimo-v2.5-free] upstream returned an empty response without usable output', 'recovery': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}, 'recovery_hint': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}
+
+auto/multimodal
+Error code: 502 - {'error': {'message': '[opencode/mimo-v2.5-free] upstream returned an empty response without usable output [oc/mimo-v2.5-free (502)]', 'type': 'server_error', 'code': 'bad_gateway'}, 'diagnostics': {'poolSize': 1, 'attempted': 1, 'excluded': [], 'attemptOrder': [{'provider': 'opencode', 'model': 'oc/mimo-v2.5-free'}, {'provider': 'opencode', 'model': 'oc/mimo-v2.5-free'}], 'terminalReason': '[opencode/mimo-v2.5-free] upstream returned an empty response without usable output', 'recovery': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}, 'recovery_hint': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}
+
+auto/glm
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r [aug/glm-5.2 (502)]", 'type': 'server_error', 'code': 'bad_gateway'}, 'diagnostics': {'poolSize': 1, 'attempted': 1, 'excluded': [{'provider': 'unknown', 'reason': 'exhausted_connection:auggie:n'}], 'attemptOrder': [{'provider': 'auggie', 'model': 'aug/glm-5.2'}, {'provider': 'auggie', 'model': 'aug/glm-5.2'}], 'terminalReason': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command, ", 'recovery': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}, 'recovery_hint': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}
+
+auto/minimax
+Error code: 400 - {'error': {'message': 'Request requires approximately 13 tokens, but every auto-strategy candidate in combo auto/minimax has a smaller known context limit', 'type': 'invalid_request_error', 'code': 'context_length_exceeded'}, 'diagnostics': {'poolSize': 0, 'attempted': 0, 'excluded': [], 'attemptOrder': [], 'terminalReason': 'context_length_exceeded'}}
+
+auto/mimo
+Error code: 502 - {'error': {'message': '[opencode/mimo-v2.5-free] upstream returned an empty response without usable output [mcode/mimo-auto (400), oc/mimo-v2.5-free (502)]', 'type': 'server_error', 'code': 'bad_gateway'}, 'diagnostics': {'poolSize': 2, 'attempted': 2, 'excluded': [], 'attemptOrder': [{'provider': 'mimocode', 'model': 'mcode/mimo-auto'}, {'provider': 'opencode', 'model': 'oc/mimo-v2.5-free'}, {'provider': 'opencode', 'model': 'oc/mimo-v2.5-free'}], 'terminalReason': '[opencode/mimo-v2.5-free] upstream returned an empty response without usable output', 'recovery': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}, 'recovery_hint': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}
+
+auto/zai
+Error code: 400 - {'error': {'message': 'Request requires approximately 13 tokens, but every auto-strategy candidate in combo auto/zai has a smaller known context limit', 'type': 'invalid_request_error', 'code': 'context_length_exceeded'}, 'diagnostics': {'poolSize': 0, 'attempted': 0, 'excluded': [], 'attemptOrder': [], 'terminalReason': 'context_length_exceeded'}}
+
+auto/gemma
+Error code: 406 - {'error': {'message': '[406]: {"detail":"Error: Input payload validation failed - {\'params.max_length\': \'10 is less than the minimum of 16\'}"} [horde/google/gemma-4-31b (406)]', 'type': 'invalid_request_error', 'code': 'model_not_supported'}, 'diagnostics': {'poolSize': 1, 'attempted': 1, 'excluded': [], 'attemptOrder': [{'provider': 'aihorde', 'model': 'horde/google/gemma-4-31b'}], 'terminalReason': '[406]: {"detail":"Error: Input payload validation failed - {\'params.max_length\': \'10 is less than the minimum of 16\'}"}', 'recovery': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}, 'recovery_hint': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}
+
+auto/llama
+Error code: 400 - {'error': {'message': 'Request requires approximately 13 tokens, but every auto-strategy candidate in combo auto/llama has a smaller known context limit', 'type': 'invalid_request_error', 'code': 'context_length_exceeded'}, 'diagnostics': {'poolSize': 0, 'attempted': 0, 'excluded': [], 'attemptOrder': [], 'terminalReason': 'context_length_exceeded'}}
+
+auto/gemini
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r [aug/gemini-3.1-pro-preview (502)]", 'type': 'server_error', 'code': 'bad_gateway'}, 'diagnostics': {'poolSize': 1, 'attempted': 1, 'excluded': [{'provider': 'unknown', 'reason': 'exhausted_connection:auggie:n'}], 'attemptOrder': [{'provider': 'auggie', 'model': 'aug/gemini-3.1-pro-preview'}, {'provider': 'auggie', 'model': 'aug/gemini-3.1-pro-preview'}], 'terminalReason': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command, ", 'recovery': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}, 'recovery_hint': {'action': 'retry', 'next_step': 'The combo failed transiently. Retry the same combo, or switch to model: auto if the failure repeats.'}}
+
+pepper/pepper-1
+Error code: 502 - {'error': {'message': '[502]: fetch failed', 'type': 'server_error', 'code': 'bad_gateway'}}
+
+ddgw/gpt-5.4-mini
+Error code: 418 - {'error': {'message': '[418]: DuckDuckGo AI Chat anti-abuse challenge failed: ERR_CHALLENGE (6b56). Retry later or from a less rate-limited IP; DuckDuckGo is rejecting this anonymous session.', 'type': 'invalid_request_error', 'code': ''}}
+
+ddgw/gpt-5.4-nano
+Error code: 418 - {'error': {'message': '[418]: DuckDuckGo AI Chat anti-abuse challenge failed: ERR_CHALLENGE (6b56). Retry later or from a less rate-limited IP; DuckDuckGo is rejecting this anonymous session.', 'type': 'invalid_request_error', 'code': ''}}
+
+ddgw/claude-haiku-4-5
+Error code: 429 - {'error': {'message': '[429]: Failed to acquire VQD token: upstream rate limited', 'type': 'rate_limit_error', 'code': 'rate_limit_exceeded'}}
+
+ddgw/mistral-small-2603
+Error code: 429 - {'error': {'message': '[429]: Failed to acquire VQD token: upstream rate limited', 'type': 'rate_limit_error', 'code': 'rate_limit_exceeded'}}
+
+ddgw/tinfoil/gpt-oss-120b
+Error code: 429 - {'error': {'message': '[429]: Failed to acquire VQD token: upstream rate limited', 'type': 'rate_limit_error', 'code': 'rate_limit_exceeded'}}
+
+ddgw/tinfoil/gemma4-31b
+Error code: 429 - {'error': {'message': '[429]: Failed to acquire VQD token: upstream rate limited', 'type': 'rate_limit_error', 'code': 'rate_limit_exceeded'}}
+
+aug/sonnet4.6
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/fable-5
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/haiku4.5
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/sonnet4.5
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/sonnet4.6-500k
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/sonnet5-high
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/sonnet5-500k
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/opus4.5
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/opus4.6
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/opus4.6-500k
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/opus4.7
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/opus4.7-500k
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/opus4.8
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/gemini-3.1-pro-preview
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/gpt5
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/gpt5.1
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/gpt5.2
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/gpt5.4
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/gpt5.4-mini
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/gpt5.5
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/gpt5.6-luna
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/gpt5.6-sol
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/gpt5.6-terra
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/glm-5.2
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/kimi-k2.6
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/kimi-k2.7
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/prism-a
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+aug/prism-b
+Error code: 502 - {'error': {'message': "[502]: Auggie CLI exited with code 1: 'auggie' is not recognized as an internal or external command,\r", 'type': 'server_error', 'code': 'bad_gateway'}}
+
+oc/mimo-v2.5-free
+Error code: 502 - {'error': {'message': '[opencode/mimo-v2.5-free] upstream returned an empty response without usable output', 'type': 'upstream_response_error', 'code': 'upstream_empty_response'}}
+
+oc/hy3-free
+Error code: 401 - {'error': {'message': '[401]: Model hy3-free is not supported', 'type': 'authentication_error', 'code': 'invalid_api_key'}}
+
+oc/north-mini-code-free
+Error code: 502 - {'error': {'message': '[opencode/north-mini-code-free] upstream returned an empty response without usable output', 'type': 'upstream_response_error', 'code': 'upstream_empty_response'}}
+
+tllm/GPT_5_4
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/GPT_5_3
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/GPT_5_2
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/GPT_5_1
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/GPT_5
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/GPT_o4_mini
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/GPT_o3_mini
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/gemini_3_pro
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/gemini_2_5_pro
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/gemini_2_0_flash
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/gemini_1_5_flash
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/CLAUDE_4_6_OPUS
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/CLAUDE_4_6_SONNET
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/CLAUDE_4_5_HAIKU
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/openrouter_gpt_4_o
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/openrouter_gpt_4_o_mini
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/openrouter_grok_4
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/together_deepseek_v3
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/openrouter_deepseek_r1
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/sonar-pro
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/GPT_4o
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/claude_opus_4
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/claude_sonnet_4
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/claude_haiku_3_5
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/deepseek_v4
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+tllm/gemini_3_flash
+Error code: 403 - {'error': {'message': "[403]: The Old LLM is blocked by Vercel for this server egress IP. Configure a residential provider or global proxy for 'theoldllm' and retry.", 'type': 'permission_error', 'code': 'insufficient_quota'}}
+
+mcode/mimo-auto
+Error code: 400 - {'error': {'message': '[400]: Unsupported model mimo-auto', 'type': 'invalid_request_error', 'code': 'bad_request'}}
+
+veoaifree-web/veo
+Error code: 502 - {'error': {'message': '[502]: fetch failed', 'type': 'server_error', 'code': 'bad_gateway'}}
+
+veo-free/veo
+Error code: 502 - {'error': {'message': '[502]: fetch failed', 'type': 'server_error', 'code': 'bad_gateway'}}
+
+veoaifree-web/seedance
+Error code: 502 - {'error': {'message': '[502]: fetch failed', 'type': 'server_error', 'code': 'bad_gateway'}}
+
+veo-free/seedance
+Error code: 502 - {'error': {'message': '[502]: fetch failed', 'type': 'server_error', 'code': 'bad_gateway'}}
+

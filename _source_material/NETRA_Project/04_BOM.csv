@@ -1,0 +1,31 @@
+Sl,Category,Item,Specification,Qty,Unit Cost INR,Total INR,Indigenous Vendor Options,Notes
+1,Field,Corridor flow camera,4MP bullet IP PoE H.265 wide-angle 2.8mm IR 40m IP66,24,9500,228000,CP PLUS / Sparsh CCTV / Matrix Comsec / Prama,Make in India models available
+2,Field,Overhead density camera,4MP dome or fisheye 360 PoE H.265 IP66,16,11500,184000,CP PLUS / Sparsh CCTV / Matrix Comsec,Ceiling mount 4-6 m
+3,Field,PTZ verification camera,2MP 30x optical zoom auto-tracking PoE+ IP66 heater,8,52000,416000,CP PLUS / Prama / Sparsh CCTV,ONVIF Profile S+T mandatory
+4,Field,MEMS mic array node,4-8 MEMS mic array board with I2S ADC weatherised pod,12,14000,168000,VVDN / CDAC-designed board / Kaynes,Custom Indian ODM build
+5,Field,Camera junction box,IP66 polycarbonate with surge protection,48,900,43200,Local fabrication,Includes RJ45 surge arrestor
+6,Edge,Edge inference node A,Jetson Orin Nano 8GB on Indian carrier board 256GB NVMe,4,68000,272000,VVDN / Smartron / Kaynes carrier + NVIDIA SoM,SoM imported
+7,Edge,Edge inference node B,Jetson Orin NX 16GB on Indian carrier board 512GB NVMe,2,132000,264000,VVDN / Kaynes carrier + NVIDIA SoM,For 10-stream zones
+8,Edge,Edge enclosure,Wall rack 9U with fan and thermostat,3,14000,42000,Local fabrication / Valrack,Zone cabinet
+9,Network,Access PoE+ switch,24-port GbE 802.3at 370W managed L2 with 2x10G SFP+,6,58000,348000,Matrix Comsec / Sparsh / Netweb,Two per zone
+10,Network,Core switch,24-port 10G SFP+ L3 managed redundant PSU,2,285000,570000,Matrix Comsec / Netweb / Tejas Networks,VRRP pair
+11,Network,SFP+ optics and patch,10G SR modules and OM4 or SM patch cords,24,3500,84000,Sterlite / Finisar India distributor,
+12,Network,Fibre and cabling,Cat6 UTP 305m boxes and armoured 12F SM fibre,1,320000,320000,Sterlite Technologies / Polycab / Finolex,Lot for 48 endpoints
+13,Storage,Enterprise NVR server,8-bay RAID-6 with hardware RAID 96TB raw surveillance HDD,1,690000,690000,Netweb / Sparsh NVR / Matrix,80TB usable 30 days
+14,Compute,GPU VMS analytics server,2U dual Xeon Silver 256GB RAM 2x RTX A4000 4TB NVMe dual PSU,1,1150000,1150000,Netweb Technologies / VVDN / Rashi assembled,Indian assembled OEM
+15,Compute,ICCC operator workstation,i7 32GB dual 27in monitors,2,145000,290000,HCL / Wipro / Zenith,
+16,Display,Video wall,3x2 55in narrow-bezel panels with controller and mounts,1,980000,980000,Vibgyor / Indian SI integrated,Optional per site
+17,Power,Zone UPS,1 kVA online double conversion with 30 min backup,3,38000,114000,Uniline / Vertiv India / Numeric,
+18,Power,Command centre UPS,3 kVA online with external battery bank,1,165000,165000,Uniline / Numeric / Vertiv India,
+19,Power,Distribution and earthing,MCB DBs isolated earth pit surge protection,1,145000,145000,Local electrical contractor,Earth resistance under 1 ohm
+20,Infra,Server rack,42U 800mm with PDU cable manager and cooling,1,95000,95000,Valrack / Netrack,
+21,Software,VMS licences,Per-channel VMS licence 48 channels,48,7000,336000,Indigenous VMS OEM or Nx Witness,Prefer Indian VMS for indigenisation credit
+22,Software,NETRA analytics stack,In-house edge analytics ICCC and dashboards,1,0,0,In-house development,Effort captured in services
+23,Services,Site survey and design,Survey drawings BOQ and approvals,1,180000,180000,In-house,
+24,Services,Installation and commissioning,Mounting cabling configuration calibration,1,620000,620000,Local SI under supervision,
+25,Services,Model training and tuning,Dataset capture annotation training INT8 calibration,1,450000,450000,In-house AI team,4-6 weeks
+26,Services,Documentation and training,Full doc set plus operator and admin training,1,150000,150000,In-house,
+27,Services,AMC year 1,Comprehensive AMC 10 percent of hardware,1,520000,520000,Local SI,Optional
+,,,,,,SUBTOTAL,8804200,,
+,,,,,,GST 18 percent,1584756,,
+,,,,,,GRAND TOTAL,10388956,,Indicative July 2026 pricing excluding civil works

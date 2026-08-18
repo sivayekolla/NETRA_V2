@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NETRA — Final Bill of Materials</title>
+<style>
+  @page { size: A4; margin: 13mm 11mm 15mm 11mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; font-size: 8.8pt; color: #111; line-height: 1.33; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 2mm 0; letter-spacing: -0.4px; }
+  h2 { font-size: 11pt; margin: 6mm 0 2.5mm 0; padding: 1.7mm 2.5mm; background: #14304f; color: #fff; border-radius: 2px; }
+  h2.s2 { background: #1d4ed8; } h2.s3 { background: #b45309; } h2.s4 { background: #7f1d1d; }
+  h2.add { background: #14532d; } h2.cut { background: #6b7280; }
+  .sub { color: #555; font-size: 9pt; margin: 0 0 4mm 0; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 2mm; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th { background: #e8ecf3; text-align: left; font-size: 7.5pt; text-transform: uppercase;
+       letter-spacing: 0.3px; padding: 1.4mm 1.5mm; border-bottom: 1.2px solid #9aa7bd; }
+  td { padding: 1.5mm 1.5mm; border-bottom: 0.5px solid #d6dbe4; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f9fc; }
+  .c-box { width: 6mm; text-align: center; }
+  .c-no { width: 6mm; text-align: center; color: #888; font-size: 7.6pt; }
+  .c-qty { width: 11mm; text-align: center; font-weight: 600; }
+  .c-inr { width: 15mm; text-align: right; font-variant-numeric: tabular-nums; }
+  .c-pin { width: 27mm; font-family: Consolas, monospace; font-size: 7.9pt; }
+  .box { width: 3.9mm; height: 3.9mm; border: 1.05px solid #333; display: inline-block; border-radius: 1px; }
+  .pn { font-family: Consolas, monospace; font-weight: 700; font-size: 8.1pt; }
+  .tot td { background: #e8f3ec !important; font-weight: 700; border-top: 1.1px solid #14532d; }
+  .grand td { background: #14532d !important; color: #fff; font-weight: 700; font-size: 10pt; }
+  .warn { background: #fff4f4; border-left: 3.5px solid #c0392b; padding: 2.4mm 3mm; margin: 2.5mm 0; border-radius: 2px; }
+  .info { background: #f2f7ff; border-left: 3.5px solid #2c5aa0; padding: 2.4mm 3mm; margin: 2.5mm 0; border-radius: 2px; }
+  .good { background: #f2faf3; border-left: 3.5px solid #218739; padding: 2.4mm 3mm; margin: 2.5mm 0; border-radius: 2px; }
+  .hdr { border: 1.5px solid #14304f; border-radius: 3px; padding: 4mm; margin-bottom: 4mm; }
+  .kpi { display: flex; gap: 3mm; margin-top: 3.5mm; }
+  .kpi div { flex: 1; border: 1px solid #c3ccd9; border-radius: 3px; padding: 2mm; text-align: center; }
+  .kpi b { display: block; font-size: 13pt; color: #14304f; }
+  .kpi span { font-size: 6.9pt; text-transform: uppercase; letter-spacing: 0.3px; color: #666; }
+  code { font-family: Consolas, monospace; background: #eef1f6; padding: 0 1mm; border-radius: 2px; font-size: 8pt; }
+  .no { color: #c0392b; font-weight: 700; font-size: 7.6pt; }
+  .yes { color: #14532d; font-weight: 700; }
+  .sel { background: #dff3e4 !important; }
+  .rej { color: #c0392b; font-weight: 600; }
+  .sig { margin-top: 5mm; border-top: 0.8px solid #999; padding-top: 2mm; font-size: 7.6pt; color: #666; }
+  ul { margin: 1.4mm 0 1.8mm 0; padding-left: 5mm; } li { margin-bottom: 1mm; }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>NETRA — Final Bill of Materials</h1>
+  <div class="sub">Build A · issued after the microcontroller selection review · this supersedes all earlier BOM revisions</div>
+  <div class="kpi">
+    <div><b>21</b><span>line items</span></div>
+    <div><b>₹4,565</b><span>total</span></div>
+    <div><b>3</b><span>purchase stages</span></div>
+    <div><b>0</b><span>parts changed</span></div>
+    <div><b>7</b><span>do not substitute</span></div>
+    <div><b>12 V</b><span>single rail</span></div>
+  </div>
+</div>
+
+<h2>1 · Microcontroller selection — reviewed, confirmed unchanged</h2>
+
+<div class="good">
+<b>Decision: NUCLEO-L476RG. No change.</b> The board was formally re-evaluated against
+five alternatives. None is better for this project, and three cannot run the firmware at
+all. The BOM below is therefore identical in its microcontroller line to the previous
+revision — the review confirmed the choice rather than altering it.
+</div>
+
+<table>
+<thead><tr><th>Board considered</th><th>MCU</th><th>SRAM</th><th>DFSDM</th><th>FPU</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr class="sel"><td><b><span class="pn">NUCLEO-L476RG</span></b></td><td>STM32L476RGT3, Cortex-M4F @ 80 MHz</td>
+<td>128 KB</td><td class="yes">yes</td><td class="yes">yes</td>
+<td class="yes">SELECTED — same silicon as the production rev-B controller</td></tr>
+
+<tr><td>Blue Pill</td><td>STM32F103, Cortex-M3 @ 72 MHz</td><td>20 KB</td><td class="rej">no</td><td class="rej">no</td>
+<td class="rej">Rejected — the audio buffers alone do not fit, and the whole acoustic path needs DFSDM. Firmware cannot run</td></tr>
+
+<tr><td>ESP32 DevKit</td><td>Xtensa LX6</td><td>520 KB</td><td class="rej">no</td><td>yes</td>
+<td class="rej">Rejected — no DFSDM, and a different HAL entirely. Months of rewrite for no gain</td></tr>
+
+<tr><td>Raspberry Pi Pico</td><td>RP2040, Cortex-M0+</td><td>264 KB</td><td class="rej">no</td><td class="rej">no</td>
+<td class="rej">Rejected — no FPU for the FFT and correlation maths, no DFSDM</td></tr>
+
+<tr><td>NUCLEO-H743ZI</td><td>STM32H7, Cortex-M7</td><td>1 MB</td><td>yes</td><td>yes</td>
+<td class="rej">Rejected — would work, but 3–4× the cost for headroom the project never uses, and a different pin map</td></tr>
+
+<tr><td>STM32L476G-DISCO</td><td>Same STM32L476</td><td>128 KB</td><td>yes</td><td>yes</td>
+<td class="rej">Rejected — carries only <b>2</b> on-board microphones and the array needs <b>4</b> for two-axis bearing. Costs more and its pin map differs from the firmware</td></tr>
+</tbody>
+</table>
+
+<div class="info">
+<b>Why the selected part cannot be economised.</b> The firmware targets peripherals only
+this family provides: <b>DFSDM</b> clocks the four PDM microphones on two data lines
+using opposite clock edges; <b>128 KB SRAM</b> holds the audio buffers and the CNN
+working memory; the <b>Cortex-M4F</b> hardware FPU and DSP instructions carry CMSIS-DSP
+and CMSIS-NN. It is also the exact silicon on the production field controller, so the
+bench firmware moves to the field as a pin-map edit rather than a port. Substituting the
+board does not produce a cheaper BOM — it produces a rewrite.
+</div>
+
+<h2>2 · Final item list</h2>
+<p style="margin:1.5mm 0"><b>Stage 0 costs nothing.</b> The full software stack — backend, console, detection,
+tracking, crowd density, stampede-precursor rules, incidents and the gate-release
+capacity forecast — runs on your PC with no hardware. Buy nothing until that is proven.</p>
+
+<h2 class="s2">Stage 2 — power and measurement</h2>
+<table>
+<thead><tr><th class="c-box">✓</th><th class="c-no">#</th><th>Item · part number</th><th>Specification</th>
+<th class="c-qty">Qty</th><th class="c-pin">Connects to</th><th class="c-inr">₹</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">1</td><td><b>Digital multimeter</b><br><span class="no">NOT OPTIONAL</span></td>
+<td>Any model that reads DC volts</td><td class="c-qty">1</td><td class="c-pin">—</td><td class="c-inr">450</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">2</td><td><b>Power adapter</b></td>
+<td>12 V <b>5 A</b> regulated, 5.5 × 2.1 mm barrel. <b>₹0 if you own any regulated 12 V ≥ 1.5 A</b></td>
+<td class="c-qty">1</td><td class="c-pin">supply</td><td class="c-inr">300</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">3</td><td><b>Fuse holder + fuses</b></td>
+<td>Inline 5 × 20 mm, 2 A slow-blow</td><td class="c-qty">1 + 3</td><td class="c-pin">12 V input</td><td class="c-inr">40</td></tr>
+<tr class="tot"><td colspan="6">STAGE 2 SUBTOTAL</td><td class="c-inr">790</td></tr>
+</tbody>
+</table>
+
+<h2 class="s3">Stage 3 — loads, wiring and passives</h2>
+<table>
+<thead><tr><th class="c-box">✓</th><th class="c-no">#</th><th>Item · part number</th><th>Specification</th>
+<th class="c-qty">Qty</th><th class="c-pin">Connects to</th><th class="c-inr">₹</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">4</td><td><b>Relay module</b></td>
+<td>4-channel SPDT 10 A, opto-isolated, <b>5 V coil</b>, flyback fitted, JD-VCC jumper</td>
+<td class="c-qty">1</td><td class="c-pin">IN1←PB1<br>IN2←PB10</td><td class="c-inr">280</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">5</td><td><b>MOSFET</b><br><span class="pn">IRLB8721</span> / <span class="pn">IRLZ44N</span><br><span class="no">DO NOT SUBSTITUTE</span></td>
+<td>Logic-level N-channel, TO-220. <b>IRL prefix, never IRF</b></td><td class="c-qty">2</td><td class="c-pin">gate ← PA6</td><td class="c-inr">80</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">6</td><td><b>LED strip</b></td>
+<td>5050 warm white, <b>12 V</b>, 60 LED/m — cut to 0.5 m</td><td class="c-qty">0.5 m</td><td class="c-pin">via MOSFET</td><td class="c-inr">100</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">7</td><td><b>Resistor assortment</b></td>
+<td>¼ W box. Must contain <b>220 Ω</b>, <b>10 kΩ</b>, <b>1 kΩ</b></td><td class="c-qty">1 box</td><td class="c-pin">gate, pull-down</td><td class="c-inr">150</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">8</td><td><b>Rectifier diode</b><br><span class="pn">1N4007</span></td>
+<td>1 A / 1000 V</td><td class="c-qty">5</td><td class="c-pin">coil flyback</td><td class="c-inr">15</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">9</td><td><b>Electrolytic capacitor</b></td>
+<td>100 µF / 25 V</td><td class="c-qty">2</td><td class="c-pin">12 V rail</td><td class="c-inr">10</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">10</td><td><b>Reed switch + magnet</b></td>
+<td>NO/NC surface-mount door contact</td><td class="c-qty">1</td><td class="c-pin">PB11 → GND</td><td class="c-inr">40</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">11</td><td><b>Push button</b></td>
+<td>Momentary NO tactile, with cap</td><td class="c-qty">4</td><td class="c-pin">PB12 → GND</td><td class="c-inr">20</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">12</td><td><b>Microswitch</b></td>
+<td>SPDT lever type</td><td class="c-qty">2</td><td class="c-pin">PB13 → GND</td><td class="c-inr">40</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">13</td><td><b>Breadboard</b></td>
+<td>830-point solderless</td><td class="c-qty">1</td><td class="c-pin">—</td><td class="c-inr">120</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">14</td><td><b>Jumper wire set</b></td>
+<td>120 pc combined M-M / M-F / F-F, 20 cm</td><td class="c-qty">1 set</td><td class="c-pin">—</td><td class="c-inr">150</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">15</td><td><b>Hook-up wire</b></td>
+<td><b>22 AWG</b> stranded, red and black</td><td class="c-qty">small</td><td class="c-pin">12 V runs</td><td class="c-inr">80</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">16</td><td><b>Screw terminal blocks</b></td>
+<td>2-way, 5 mm pitch</td><td class="c-qty">4</td><td class="c-pin">—</td><td class="c-inr">40</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">17</td><td><b>Barrel jack adapter</b></td>
+<td>Female 5.5 × 2.1 mm to screw terminal</td><td class="c-qty">2</td><td class="c-pin">supply</td><td class="c-inr">30</td></tr>
+<tr class="tot"><td colspan="6">STAGE 3 SUBTOTAL</td><td class="c-inr">1,155</td></tr>
+</tbody>
+</table>
+
+<h2 class="s4">Stage 4 — the microcontroller and the field bus</h2>
+<table>
+<thead><tr><th class="c-box">✓</th><th class="c-no">#</th><th>Item · part number</th><th>Specification</th>
+<th class="c-qty">Qty</th><th class="c-pin">Connects to</th><th class="c-inr">₹</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">18</td>
+<td><b>STM32 development board</b><br><span class="pn">NUCLEO-L476RG</span><br><span class="no">DO NOT SUBSTITUTE</span></td>
+<td><b>Genuine ST.</b> STM32L476RGT3, Cortex-M4F 80 MHz, 1 MB flash, 128 KB SRAM,
+DFSDM, on-board ST-LINK/V2-1. Confirmed by the §1 review</td>
+<td class="c-qty">1</td><td class="c-pin">—</td><td class="c-inr">2,200</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">19</td><td><b>RS-485 transceiver</b><br><span class="pn">MAX3485</span></td>
+<td>3.3 V module. With a 5 V MAX485 instead, add 1 kΩ in series with RO</td>
+<td class="c-qty">1</td><td class="c-pin">DI←PA9<br>RO→PA10<br>DE+RE←PA12</td><td class="c-inr">80</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">20</td><td><b>USB ↔ RS-485 dongle</b></td>
+<td>CH340 or FTDI</td><td class="c-qty">1</td><td class="c-pin">to PC</td><td class="c-inr">280</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td class="c-no">21</td><td><b>Micro-USB cable</b></td>
+<td><b>Data</b> cable, not charge-only. <b>₹0 if you own a known-good one</b></td>
+<td class="c-qty">1</td><td class="c-pin">ST-LINK</td><td class="c-inr">60</td></tr>
+<tr class="tot"><td colspan="6">STAGE 4 SUBTOTAL</td><td class="c-inr">2,620</td></tr>
+<tr class="grand"><td colspan="6">FINAL BOM TOTAL — 21 line items</td><td class="c-inr">₹4,565</td></tr>
+</tbody>
+</table>
+
+<div class="pagebreak"></div>
+
+<h2>3 · Cost summary</h2>
+<table>
+<thead><tr><th>Stage</th><th>What it buys</th><th class="c-qty">Items</th><th class="c-inr">Cost</th><th class="c-inr">Cumulative</th></tr></thead>
+<tbody>
+<tr><td><b>0</b></td><td>Nothing — the whole software stack runs on the PC alone</td><td class="c-qty">0</td><td class="c-inr">₹0</td><td class="c-inr">₹0</td></tr>
+<tr><td><b>2</b></td><td>A verified 12 V rail and the meter every later step depends on</td><td class="c-qty">3</td><td class="c-inr">₹790</td><td class="c-inr">₹790</td></tr>
+<tr><td><b>3</b></td><td>Every load and input, each testable by hand with no MCU</td><td class="c-qty">14</td><td class="c-inr">₹1,155</td><td class="c-inr">₹1,945</td></tr>
+<tr><td><b>4</b></td><td>The microcontroller and the Modbus field bus</td><td class="c-qty">4</td><td class="c-inr">₹2,620</td><td class="c-inr">₹4,565</td></tr>
+<tr class="tot"><td colspan="2">TOTAL — of which the board is 48 %</td><td class="c-qty">21</td><td class="c-inr">₹4,565</td><td class="c-inr"></td></tr>
+</tbody>
+</table>
+
+<h2 class="add">4 · Deferred — add back in this order</h2>
+<table>
+<thead><tr><th class="c-box">✓</th><th>Add</th><th>Part</th><th class="c-inr">₹</th><th>Unlocks</th></tr></thead>
+<tbody>
+<tr><td class="c-box"><span class="box"></span></td><td><b>1</b></td><td><span class="pn">ACS712-05B</span> + 2 × 10 kΩ 1 %</td><td class="c-inr">180</td>
+<td>Energy metering and dead-lamp detection — the cheapest whole feature on the list</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>2</b></td><td>1.5 m LED strip + 2 MOSFETs</td><td class="c-inr">370</td>
+<td>All four lighting channels, three dimmable</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>3</b></td><td>12 V solenoid strike</td><td class="c-inr">400</td>
+<td>A physically actuating gate. Fit the 1N4007 first</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>4</b></td><td>USB webcam, <span class="pn">C270</span> class</td><td class="c-inr">850</td>
+<td>A dedicated live camera and face recognition</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>5</b></td><td>2 × <span class="pn">ESP32-CAM</span> + <span class="pn">ESP32-CAM-MB</span> + <span class="pn">LM2596</span> + 470 µF</td><td class="c-inr">1,180</td>
+<td>Multi-camera operation. Three streams cost roughly 3× the CPU of one</td></tr>
+<tr><td class="c-box"><span class="box"></span></td><td><b>6</b></td><td>4 × <span class="pn">MP34DT05</span> + 4 × 100 nF</td><td class="c-inr">1,830</td>
+<td>Acoustics. <b>Last</b> — returns nothing until a model is trained</td></tr>
+<tr class="tot"><td colspan="3">DEFERRED TOTAL</td><td class="c-inr">4,810</td><td></td></tr>
+</tbody>
+</table>
+
+<h2 class="cut">5 · Excluded — and the free replacement for each</h2>
+<table>
+<thead><tr><th>Excluded</th><th class="c-inr">₹ saved</th><th>Free replacement</th></tr></thead>
+<tbody>
+<tr><td>2 × ESP32-CAM + programmer</td><td class="c-inr">1,080</td><td>Recorded video files — <code>cv2.VideoCapture</code> takes a file path exactly as it takes a camera</td></tr>
+<tr><td>USB webcam</td><td class="c-inr">850</td><td>Your laptop's built-in camera, <code>source: 0</code></td></tr>
+<tr><td>4 × PDM microphones</td><td class="c-inr">1,800</td><td>None needed — the classifier returns <i>ambient at zero confidence</i> until trained</td></tr>
+<tr><td>Solenoid strike</td><td class="c-inr">400</td><td>LED + 1 kΩ on the relay contact. The gate state machine is identical</td></tr>
+<tr><td>LM2596 buck × 2</td><td class="c-inr">160</td><td>The Nucleo's own 5 V pin — 140 mA of relay coils, JP1 open</td></tr>
+<tr><td>1.5 m strip, 3 MOSFETs, ACS712, caps, 1 % pair</td><td class="c-inr">610</td><td>One channel proves the PWM path; metering is deferred, not lost</td></tr>
+<tr><td>Enclosure, heatsinks, 2nd breadboard, soldering iron, sundries</td><td class="c-inr">1,500</td><td>Bench build. Ask for modules with headers pre-soldered</td></tr>
+<tr class="tot"><td>TOTAL EXCLUDED</td><td class="c-inr">6,400</td><td>No software capability lost</td></tr>
+</tbody>
+</table>
+
+<h2>6 · Never substitute</h2>
+<table>
+<thead><tr><th>Part</th><th>They will offer</th><th>Why the substitute fails</th></tr></thead>
+<tbody>
+<tr><td><span class="pn">NUCLEO-L476RG</span></td><td>Blue Pill, generic STM32, ESP32</td><td>No DFSDM, 20 KB SRAM against 128 KB, no FPU. The firmware cannot run — see §1</td></tr>
+<tr><td><span class="pn">IRLB8721</span> / <span class="pn">IRLZ44N</span></td><td>IRF520, IRF540</td><td>Gate threshold above 3.3 V. Runs hot and half-on, eventually fails short</td></tr>
+<tr><td>Relay, <b>5 V coil</b>, opto-isolated</td><td>12 V coil, or non-isolated</td><td>Will not energise from the logic rail; non-isolated puts switching noise on your ground</td></tr>
+<tr><td><span class="pn">MP34DT05</span> (when bought)</td><td>MAX9814, INMP441</td><td>Analog and I²S. The MCU reads PDM through DFSDM — neither produces a signal</td></tr>
+<tr><td><span class="pn">ACS712-05B</span> (when bought)</td><td>20 A / 30 A version, or an SCT-013 CT</td><td>4–6× less sensitive; and a current transformer cannot measure DC at all</td></tr>
+<tr><td>Regulated 12 V supply</td><td>Unregulated "12 V" adapter</td><td>Sits near 17 V unloaded — above the relay coil and strip ratings</td></tr>
+<tr><td><b>Data</b> micro-USB cable</td><td>Charge-only cable</td><td>Powers the board but cannot flash it</td></tr>
+</tbody>
+</table>
+
+<h2>7 · Firmware settings this BOM implies</h2>
+<p style="margin:1.5mm 0">In <code>firmware/Inc/netra_config.h</code>. The BOM and the configuration have to agree.</p>
+<table>
+<thead><tr><th>Constant</th><th>With this BOM</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>RELAY1..4_RATED_WATTS</code></td><td><code>0.0f</code></td>
+<td>No current sensor is fitted. A rated wattage of zero puts expected draw below the noise floor, so channels are skipped rather than falsely reported as faulted</td></tr>
+<tr><td><code>METER_MODE</code></td><td><code>METER_MODE_AC</code></td>
+<td>Leave as shipped while no sensor exists. Change to <code>METER_MODE_DC</code> the day the ACS712 arrives — this is a DC rail, and the AC path would measure PWM ripple instead of load current</td></tr>
+<tr><td><code>GATE_FAIL_MODE</code></td><td><code>GATE_FAIL_SAFE</code></td><td>On link loss the gate unlocks. Correct for a bench build</td></tr>
+<tr><td><code>RELAY_PWM_HZ</code></td><td><code>1000</code></td><td>Unchanged. This is why channel 1 needs a MOSFET and not a relay contact</td></tr>
+<tr><td><code>MODBUS_SLAVE_ADDR</code></td><td><code>0x01</code></td><td>Unchanged, single controller</td></tr>
+</tbody>
+</table>
+<div class="info">
+<b>When the ACS712 is added (deferred item 1):</b> set <code>METER_MODE = METER_MODE_DC</code>,
+<code>CT_AMPS_PER_VOLT = 10.81f</code> (185 mV/A halved by the mandatory 2:1 divider),
+<code>METER_DC_ZERO_MV = 1250.0f</code>, and <code>RELAY1_RATED_WATTS</code> to the real
+strip power — about <b>7.2 W</b> for 0.5 m of 5050.
+</div>
+
+<h2>8 · Revision record</h2>
+<table>
+<thead><tr><th>Rev</th><th>Change</th><th>Effect on cost</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Full build — 42 line items</td><td class="c-inr">₹9,005</td></tr>
+<tr><td>B</td><td>Reduced: idle hardware removed, free replacements substituted</td><td class="c-inr">₹4,565</td></tr>
+<tr><td>C</td><td>Restaged into three purchase trips, development board last</td><td class="c-inr">no change</td></tr>
+<tr><td><b>D</b></td><td><b>Microcontroller selection formally reviewed against five alternatives — NUCLEO-L476RG confirmed, no parts changed.</b> This document</td><td class="c-inr">no change</td></tr>
+</tbody>
+</table>
+
+<div class="warn">
+<b>Three rules that decide whether the hardware survives first power-up.</b>
+<ul>
+  <li><b>Set the supply to 12 V and confirm on the meter</b> before anything is connected to the rail.</li>
+  <li><b>One common ground</b> — supply, Nucleo, relay board and MOSFET source bonded to a single point.</li>
+  <li><b>1N4007 across any coil</b> you fit, cathode to +12 V, before it is ever energised.</li>
+</ul>
+</div>
+
+<div class="sig">
+Final BOM, revision D · Build A · prices indicative INR, August 2026 retail — verify at the counter ·
+Pins authoritative from <code>firmware/Inc/netra_config.h</code> ·
+Companion documents: <b>NETRA_Technical_Manual.pdf</b> (setup and wiring),
+<b>NETRA_Master_Items_List.pdf</b> (same-day verification checks)
+</div>
+
+</body>
+</html>

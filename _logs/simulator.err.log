@@ -1,0 +1,50 @@
+2026-08-10 12:31:13,676 INFO    simulator connected to localhost:1883 — 240s scenario cycle
+2026-08-10 12:32:13,727 INFO    event zone_intrusion (high) zone 2
+2026-08-10 12:33:13,837 INFO    event loitering (low) zone 3
+2026-08-10 12:33:36,190 INFO    event stampede_precursor (critical) zone 2
+2026-08-10 12:34:13,945 INFO    event abandoned_object (high) zone 1
+2026-08-10 12:34:44,505 INFO    acoustic scream published
+2026-08-10 12:36:14,001 INFO    event zone_intrusion (high) zone 2
+2026-08-10 12:37:14,081 INFO    event loitering (low) zone 3
+2026-08-10 12:37:36,509 INFO    event stampede_precursor (critical) zone 2
+2026-08-10 12:38:14,240 INFO    event abandoned_object (high) zone 1
+2026-08-10 12:38:43,691 INFO    acoustic scream published
+2026-08-10 12:38:51,817 INFO    chaos: skipping EDGE-01 health report
+2026-08-10 12:40:14,379 INFO    event zone_intrusion (high) zone 2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\YekollaSiva\Desktop\netra\edge\netra_edge\simulator.py", line 368, in <module>
+    cli()
+    ~~~^^
+  File "C:\Users\YekollaSiva\Desktop\netra\edge\netra_edge\simulator.py", line 362, in cli
+    run_async(Simulator(args).run())
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\YekollaSiva\Desktop\netra\edge\netra_edge\runtime.py", line 39, in run_async
+    return asyncio.run(coro, loop_factory=asyncio.SelectorEventLoop)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\YekollaSiva\Desktop\netra\edge\netra_edge\simulator.py", line 328, in run
+    await self.tick_metrics()
+  File "C:\Users\YekollaSiva\Desktop\netra\edge\netra_edge\simulator.py", line 119, in tick_metrics
+    await self.publish(
+    ...<11 lines>...
+    )
+  File "C:\Users\YekollaSiva\Desktop\netra\edge\netra_edge\simulator.py", line 77, in publish
+    await self.client.publish(topic, orjson.dumps(payload), qos=1)
+  File "C:\Python314\Lib\site-packages\aiomqtt\client.py", line 112, in decorated
+    return await method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\aiomqtt\client.py", line 517, in publish
+    await self._wait_for(confirmation.wait(), timeout=timeout)
+  File "C:\Python314\Lib\site-packages\aiomqtt\client.py", line 528, in _wait_for
+    raise MqttError(msg) from None
+aiomqtt.exceptions.MqttError: Operation timed out

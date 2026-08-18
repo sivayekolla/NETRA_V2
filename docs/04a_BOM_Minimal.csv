@@ -1,0 +1,45 @@
+Sl,Category,Item,Specification,Qty,Unit Cost INR,Total INR,Indian Source,Replaces in NETRA-3,Notes
+1,Field — MCU,NUCLEO-L476RG,STM32L476RGT3 Cortex-M4F 80MHz 1MB flash 128KB SRAM with on-board ST-LINK/V2-1,1,2200,2200,Element14 / Mouser India / Robu,"Custom rev B board (Rs 9200) + MCU (Rs 780)",Same silicon the firmware already targets. Flashes over USB with no programmer. Firmware needs only a pin-map edit
+2,Field — Vision,ESP32-CAM module,OV2640 2MP 1600x1200 WiFi MJPEG-over-HTTP,2,450,900,Robu.in / Amazon.in,"CAM-01 bullet (Rs 9500) + CAM-02 dome (Rs 11500)",CAM-01 flow and CAM-02 density. cv2.VideoCapture takes the http:// MJPEG URL directly — no code change
+3,Field — Vision,ESP32-CAM USB programmer,CH340 shield for ESP32-CAM MB,1,180,180,Robu.in,—,One-time flashing of the MJPEG streamer sketch
+4,Field — Vision,USB webcam,1080p30 autofocus fixed 2.8mm equivalent,1,850,850,Logitech C270-class / local,CAM-03 gate WDR camera (Rs 13500),CAM-03. FRS needs real resolution and a global-ish shutter — an ESP32-CAM cannot carry face recognition
+5,Field — Audio,PDM MEMS microphone breakout,MP34DT05 / MP34DT01 PDM digital mic on breakout,4,450,1800,Robu.in / Element14 India,MEMS mic array pod (Rs 7800),MIC-01. Four mics preserve GCC-PHAT bearing on both axes. Must be PDM — the firmware drives them via DFSDM
+6,Field — MCU,RS-485 transceiver module,MAX485 half-duplex with DE/RE breakout,1,60,60,Robu.in,MAX3485ESA+ (Rs 180),MCU side of the Modbus RTU link
+7,Field — MCU,USB to RS-485 adapter,CH340 / FTDI isolated-optional USB-RS485 dongle,1,280,280,Robu.in / Amazon.in,—,Edge side of the same link. This is what netra_edge/fieldbus.py opens
+8,Field — MCU,Relay module 4 channel,SPDT 10A opto-isolated with flyback diodes 5V coil,1,280,280,Robu.in,Relay module 4ch (Rs 850),Lighting channels 1-4. Same four channels the firmware and LMS already address
+9,Field — MCU,Current sensor,ACS712-05B hall-effect 5A bidirectional analog out,1,150,150,Robu.in,4x SCT-013-000 CT (Rs 2480),"Measures one lighting channel at 12V DC. A CT cannot work on DC — see note 3 below"
+10,Field — Lighting,LED strip 12V,5050 warm white 12V cut into 4 segments of 0.5m,1,350,350,Local / Robu.in,"4x LED luminaires 72-144W (Rs 19900)",LT-01..LT-04. Exercises identical relay switching and TIM3 PWM dimming at 12V instead of 230V
+11,Field — Access,Solenoid door lock,12V DC fail-safe electric strike 0.6A,1,400,400,Robu.in / Amazon.in,Turnstile flap barrier (Rs 145000),GATE-01. Drives the same strike output and the same gate state machine
+12,Field — Access,Reed switch and magnet,NO/NC surface-mount door contact,1,40,40,Robu.in,Door contact in strike kit (Rs 4800),Gate contact input on the EXTI line — this is what detects forced-open
+13,Field — Access,Push button,Momentary NO tactile with cap,1,15,15,Local,Request-to-exit button,RTE input. The EXTI demultiplexer fixed in D-06 is what this exercises
+14,Field — MCU,Tamper microswitch,SPDT lever microswitch,1,20,20,Local,Tamper switch in enclosure (Rs 2200),Wired to PB13 as in the production design
+15,Field — MCU,Enclosure,ABS project box 150x100x70,1,200,200,Local,IP65 ABS 200x150x100 (Rs 2200),Houses the MCU and carries the tamper switch. Not rated — bench use only
+16,Power,SMPS,12V 3A regulated wall adapter with barrel jack,1,300,300,Robu.in / local,UPS 2kVA (Rs 52000) + distribution (Rs 42000),Powers strip lighting and the solenoid
+17,Power,Buck converter,LM2596 adjustable 12V to 5V 2A,1,80,80,Robu.in,—,5V rail for the relay coils and ESP32-CAMs
+18,Assembly,Breadboard,830 point solderless,1,120,120,Robu.in,—,
+19,Assembly,Jumper wires,M-M M-F F-F 40 way ribbon set,1,150,150,Robu.in,Cat6 305m + RS-485 100m (Rs 15700),
+20,Assembly,Screw terminal blocks,2-way and 3-way 5mm pitch,1,60,60,Local,—,Mains-free 12V terminations
+21,Assembly,Passives,"Resistors, 1N4007 flyback diodes, pin headers, heat shrink",1,150,150,Local,—,
+22,Assembly,USB cables,Micro-USB and USB-A extension,1,120,120,Local,—,ST-LINK and webcam
+23,Compute,Command tier + edge node,Existing PC/laptop — 16GB RAM 4+ cores 50GB free,1,0,0,Already owned,"Server (Rs 215000) + Jetson Orin Nano (Rs 68000) + workstation (Rs 78000) + wall display (Rs 68000)",Runs the whole docker-compose stack AND the edge pipeline on CPU. See docs/14
+24,Network,WiFi / LAN,Existing home or office router,1,0,0,Already owned,"PoE+ switch (Rs 18500) + rack (Rs 18000)",ESP32-CAMs join over WiFi; everything else is localhost
+25,Software,NETRA platform,Backend + console + edge + FRS + LMS + fieldbus + agent base,1,0,0,This repository,Same,No change — the entire codebase runs unmodified except config
+26,Software,Open-source stack,PostgreSQL TimescaleDB Mosquitto MinIO Qdrant Grafana Prometheus,1,0,0,Open source,Same,No licence cost
+,,,,,,SUBTOTAL,8705,,GST-inclusive retail pricing
+,,,,,,Shipping (indicative),300,,
+,,,,,,GRAND TOTAL,9005,,
+,,,,,,Headroom to Rs 10000,995,,Hold as spares — see note 5
+,,,,,,,,,
+,,,COST COMPARISON,,,,,,
+,,,NETRA-3 production build,,,1409911,,From docs/04_BOM.csv
+,,,NETRA-Nano minimal build,,,9005,,This file
+,,,Reduction,,,99.4 percent,,
+,,,,,,,,,
+,,,WHAT THE MONEY NO LONGER BUYS,,,,,,
+,,,Turnstile flap barrier,,,145000,,Replaced by a solenoid strike — same firmware path
+,,,Command-tier server,,,215000,,Replaced by the existing PC
+,,,Jetson Orin Nano edge node,,,68000,,Replaced by CPU inference on the same PC
+,,,Operator workstation + video wall,,,146000,,Replaced by a browser tab
+,,,UPS + earthing + distribution,,,94000,,Not applicable at 12V on a bench
+,,,PoE switch + structured cabling + rack,,,49000,,Replaced by WiFi and USB
+,,,Services (survey/install/training/AMC),,,421000,,Self-performed

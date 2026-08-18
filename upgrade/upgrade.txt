@@ -1,0 +1,212 @@
+# Build Prompt: Autonomous AI Media Company (Desktop App)
+
+## 0. Core Vision
+> Build an Autonomous AI Company (Not Just an AI Agent). I want a complete desktop
+> application that behaves like a real company with AI employees. This is not a
+> chatbot. It is a living organization where multiple AI agents collaborate
+> exactly like departments inside a real business. The project must be
+> production-quality, modular, visually stunning, scalable, and fully autonomous.
+
+Everything below turns that vision into something buildable: the full department
+scope is preserved as a reference (Section 5), but execution is phased (Sections
+6–10) so the coding agent produces working software instead of an unfinishable
+sprawl.
+
+---
+
+## 1. Guardrail — Build in Phases
+Every phase must produce a working, demoable increment. Don't let the coding
+agent (or yourself) jump to later polish before the current phase's acceptance
+test passes.
+
+---
+
+## 2. Non-Negotiable Architecture Decisions (locked in, don't relitigate per phase)
+
+- **Backend:** Python 3.11+, FastAPI, async throughout
+- **Orchestration:** one `CEO` orchestrator process that owns a task queue (start
+  with Python `asyncio` + SQLite-backed job table; swap in Redis/Celery only if
+  Phase 1–2 prove you need horizontal scale — don't build it speculatively)
+- **Agents:** each department is a class implementing a common `Agent` interface
+  (`run(task) -> Result`, `status`, `capabilities`). Agents are plugins registered
+  in a registry, not hardcoded imports — satisfies "plugin architecture" without
+  over-engineering it early.
+- **DB:** SQLite for local-first dev; schema written so a Postgres swap is a
+  connection-string change (use SQLAlchemy).
+- **Realtime:** WebSocket channel from FastAPI to frontend for task/status events.
+- **Frontend:** React + TypeScript, Vite, Tailwind, shadcn/ui for base components,
+  Framer Motion for the animated dashboard/brain view.
+- **Desktop shell:** Electron wrapping the Vite build, backend runs as a local
+  subprocess.
+- **Secrets:** OS keychain (`keytar`) or encrypted local vault — never plaintext
+  `.env` for production credentials, `.env` only for local dev defaults.
+
+---
+
+## 3. Cross-Cutting Requirement — Agents Self-Improve Day by Day
+
+Every agent, not just Growth, should get measurably better at its job over time:
+
+- **Foundation (build in Phase 1):** every agent's `Result` logs outcome
+  (success/fail), duration, and error detail to an `outcomes` table. Cheap to add
+  now, and it's the raw material the learning loop needs later.
+- **Daily Learning Cycle (activates in Phase 3, once Analytics exists):** a job
+  scheduled every 24h, run by the Growth agent:
+  - Pulls the last 24h of outcomes plus real performance data (views, CTR,
+    retention, revenue).
+  - For agents with comparable variants (Script Writer's hook styles, Thumbnail
+    templates, Publishing time slots), compares what performed better and nudges
+    that agent's config/prompt templates toward the winner.
+  - Writes a "Daily Retrospective" entry: what changed, why, and the before/after
+    diff.
+- **Guardrails:** cap how much one day's cycle can change a single setting,
+  surface every change on the dashboard, and let the owner revert any adjustment
+  with one click. Self-improvement should be visible and reversible, never a
+  silent black box.
+
+---
+
+## 4. Cross-Cutting Requirement — Login & Optional Cloud Deployment
+
+- **Local desktop (default):** first run shows a setup wizard where the owner
+  sets their own admin username and password. Store only a salted hash
+  (bcrypt/argon2) in the local DB or OS keychain — never plaintext.
+- **Optional cloud deployment:** if the backend runs on a remote host instead of
+  just locally, add HTTPS/TLS, JWT session tokens after login, and rate-limiting
+  on the login endpoint. Real credentials are set as environment variables or
+  secrets-manager entries directly on the host — never written into source,
+  config files, or any prompt handed to a coding tool.
+- **Why this shape:** anything typed into a chat or committed to a repo should be
+  treated as no longer private. The owner sets real secrets locally, once,
+  outside any AI tool's view.
+
+---
+
+## 5. Full Department Reference (scope map — not a Phase 1 checklist)
+
+| Department | Core Responsibility |
+|---|---|
+| CEO | Receives goals, breaks into tasks, assigns/prioritizes work, approves publishing, tracks growth — delegates, never executes |
+| Executive Assistant | Calendar, scheduling, notifications, reports, daily summaries |
+| Trend Intelligence (Trend Scout) | Scans YouTube/Instagram/TikTok/X/Reddit/Google Trends/News/RSS; outputs ranked opportunity reports |
+| Market Research | Facts, sources, competitor analysis, audience interest, best publish time, target demographic |
+| Content Strategy | Picks format (long-form/shorts/reels/carousel) and type (educational/entertainment/storytelling); sets publishing strategy |
+| Script Writer | Hooks, story flow, CTA, SEO, retention optimization; multiple versions, CEO picks best |
+| Asset Generator | Images, illustrations, charts, animations, infographics via local AI or APIs |
+| Voice | Narration via ElevenLabs/local TTS/XTTS/Piper; auto-selects best voice |
+| Music | Royalty-free background tracks (Pixabay, YouTube Audio Library, FMA); copyright-safe |
+| Video Production | Scenes, transitions, motion graphics, captions, effects, voice sync; exports 1080p–4K |
+| Thumbnail | Multiple variants, A/B testing; CEO picks best |
+| Quality Assurance | Grammar, audio/video quality, frame drops, copyright, duplicates, policy compliance, brand consistency; can reject |
+| Publishing | Publishes/schedules to YouTube, Instagram, TikTok, Facebook, LinkedIn, Threads, Pinterest |
+| Analytics | Views, watch time, CTR, reach, retention, subscribers, revenue, RPM/CPM, conversion, growth — real time |
+| Revenue | Tracks AdSense, affiliate, sponsors, products, courses, memberships; predicts future revenue |
+| Growth | Improves titles, descriptions, hashtags, publish time, thumbnails, scripts, video length from analytics; runs the Daily Learning Cycle |
+| Infrastructure | Model downloads, dependency installs, updates, storage/GPU monitoring, disk cleanup, version management (asks before installing) |
+| Security | API keys, OAuth, encrypted credential storage, permission management — never exposes credentials |
+
+UI surfaces (not agents — built into the frontend across Phases 2 & 4): Company
+Monitor dashboard, Brain particle-flow interface, Executive KPI header,
+expandable Org Chart.
+
+---
+
+## 6. Phase 1 — Vertical Slice (build this first, nothing else)
+
+Goal: **one topic goes in, one finished video comes out**, with a CLI or minimal
+dashboard showing status. No multi-platform publishing yet, no analytics loop yet.
+
+Agents required, minimum viable version of each:
+1. **Trend Scout** — pulls trending topics from ONE source (YouTube Data API
+   trending or Google Trends) — not all seven sources yet.
+2. **Script Writer** — takes a topic, calls an LLM API, returns a script with
+   hook/body/CTA.
+3. **Voice** — one TTS provider (ElevenLabs API or local Piper) — not
+   "auto-select best voice" logic yet.
+4. **Video Producer** — assembles script + voice + stock/generated visuals into
+   an MP4 (MoviePy/ffmpeg), with burned-in captions.
+5. **CEO orchestrator** — sequences these four agents, persists task state to DB,
+   emits WebSocket events.
+6. **Minimal dashboard** — a single page listing pipeline stages with live status
+   (Idle/Working/Done/Failed) — the seed of the Company Monitor, not the full org
+   chart yet.
+
+Also in this phase: every agent logs its outcome per Section 3's foundation. No
+login yet — local, single-user, not network-exposed.
+
+**Explicitly deferred:** publishing APIs, thumbnail A/B testing, music licensing
+search, QA department, analytics, revenue tracking, brain particle visualization,
+org chart, multi-agent voting on script versions.
+
+**Acceptance test:** run one command, get one MP4 + captions on disk, and watch
+the dashboard show each stage transition live.
+
+---
+
+## 7. Phase 2 — Add Departments + Real Local Auth
+
+- Add: Market Research, Content Strategy, Thumbnail (single version first, A/B
+  later), QA (basic: duration/silence/black-frame checks first).
+- Add human approval gate: CEO pauses before "publish," owner clicks Approve.
+- Add manual export to a folder ready for you to upload yourself — defer live
+  publishing API integration until credentials/app review are in place.
+- Add the real local login gate from Section 4, before Phase 3 starts talking to
+  external publishing APIs.
+- Expand dashboard to the full Company Monitor card grid (per-employee card:
+  task, assigned by, start time, ETA, % complete, status).
+
+## 8. Phase 3 — Publishing + Analytics + Daily Learning Cycle
+
+- Wire real publishing APIs one platform at a time, starting with YouTube (best
+  documented API). Each new platform is its own scoped sub-task.
+- Add Analytics department polling each platform's API on a schedule.
+- Add Growth department: simple rule-based optimization first (e.g. re-title if
+  CTR < X% after 48h) before anything ML-based.
+- Activate the Daily Learning Cycle from Section 3 now that Analytics provides
+  real performance data to learn from.
+
+## 9. Phase 4 — Visual Flagship Features
+
+- Brain particle-flow visualization — build against Phase 1–3's real WebSocket
+  event stream, not mock data.
+- Org chart with expand/collapse.
+- Executive KPI dashboard header.
+- Full glassmorphism/dark-mode design pass.
+
+## 10. Phase 5 — Infrastructure, Hardening & Cloud Deployment
+
+- Infrastructure dept (model/dependency management, GPU/disk monitoring).
+- Security dept (credential vault, permission management) — pull forward earlier
+  if storing real API keys before this phase; never store live secrets in
+  plaintext, even during Phase 1 dev.
+- If deploying to the cloud (Section 4), harden auth first: HTTPS, JWT sessions,
+  rate limiting, secrets manager — before exposing the backend beyond localhost.
+- Docker packaging, crash recovery, structured logging across all agents.
+
+---
+
+## 11. Open Decisions (before Phase 1 starts)
+
+- Which LLM provider(s) for Script Writer — API budget matters here.
+- Which single trend source and single TTS provider for the Phase 1 slice.
+- Do you already have YouTube/Instagram/TikTok developer app approval, or does
+  that application process need to start now in parallel (it can take weeks)?
+- Video generation: stock footage/AI images assembled into slideshow-style video
+  (fast, cheap) vs. full AI video generation (slow, expensive, lower control) —
+  pick one for Phase 1.
+- Local-only (Ollama/Piper/local Stable Diffusion) vs. API-based agents — affects
+  cost and Infrastructure department scope.
+- Local-only desktop use, or reachable remotely? Determines how much of Section
+  4's hardened auth is needed on day one vs. Phase 5.
+
+---
+
+## 12. Instruction to the Coding Agent
+
+Work phase by phase. Do not write code for a later phase until the current
+phase's acceptance test passes. After each phase, summarize what was built, what
+was deferred, and what decision (from Section 11) is needed to proceed. Ask
+before assuming an API provider, model, or paid service if it hasn't been
+specified. Never hardcode real login credentials, API keys, or other secrets in
+source, config, comments, or this document — read them at runtime from a
+gitignored `.env` or OS keychain that the owner sets up locally.

@@ -1,0 +1,38 @@
+groups:
+  - name: netra
+    rules:
+      - alert: BackendDown
+        expr: up{job="netra-backend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Command-tier API is not responding"
+          description: >-
+            The ICCC console cannot serve alarms. Check the backend container
+            and the database connection before anything else.
+
+      - alert: HighRequestLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket{job="netra-backend"}[5m]))
+            by (le)) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 API latency above 1 s"
+          description: >-
+            Alarm delivery to the console is degrading. Usually the database
+            under load or a metrics write storm from the edge.
+
+      - alert: ApiErrorRate
+        expr: |
+          sum(rate(http_requests_total{job="netra-backend",status=~"5.."}[5m]))
+          /
+          sum(rate(http_requests_total{job="netra-backend"}[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Over 5% of API requests are failing"

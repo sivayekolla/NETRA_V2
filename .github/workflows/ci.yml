@@ -1,0 +1,159 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+# A push that supersedes an in-flight run should cancel it — the compose job
+# takes minutes and there is no value in finishing a stale one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  edge-tests:
+    name: Edge unit tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install (CPU wheels)
+        working-directory: edge
+        # requirements.txt resolves torch from the default index, which is the
+        # CUDA build — several GB of GPU kernels a runner will never execute.
+        run: pip install -r requirements-cpu.txt pytest
+
+      - name: pytest
+        working-directory: edge
+        run: python -m pytest -q
+
+  firmware:
+    name: Firmware build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ARM toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi
+
+      - name: Vendor SDKs
+        # --recurse-submodules is not optional for STM32CubeL4: the HAL driver
+        # and the CMSIS device headers are submodules, and a plain shallow
+        # clone leaves Drivers/STM32L4xx_HAL_Driver empty.
+        run: |
+          mkdir -p vendor && cd vendor
+          git clone --depth 1 https://github.com/FreeRTOS/FreeRTOS-Kernel.git
+          git clone --depth 1 https://github.com/ARM-software/CMSIS-DSP.git
+          git clone --depth 1 https://github.com/ARM-software/CMSIS-NN.git
+          git clone --depth 1 --recurse-submodules \
+            https://github.com/STMicroelectronics/STM32CubeL4.git
+
+      - name: make
+        working-directory: firmware
+        run: make
+
+      - name: Size report
+        working-directory: firmware
+        run: |
+          arm-none-eabi-size build/netra-mcu.elf
+          # 1 MB flash, 128 KB SRAM. Fail loudly rather than discovering it
+          # on the bench.
+          text=$(arm-none-eabi-size -A build/netra-mcu.elf | awk '/^.text/{print $2}')
+          bss=$(arm-none-eabi-size -A build/netra-mcu.elf | awk '/^.bss/{print $2}')
+          echo "text=$text bss=$bss"
+          if [ "$text" -gt 1000000 ]; then echo "::error::flash over budget"; exit 1; fi
+          if [ "$bss" -gt 120000 ]; then echo "::error::SRAM over budget"; exit 1; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: |
+            firmware/build/netra-mcu.elf
+            firmware/build/netra-mcu.hex
+            firmware/build/netra-mcu.bin
+            firmware/build/netra-mcu.map
+
+  smoke:
+    name: Compose smoke test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Simulator deps
+        # The simulator needs only the MQTT client, not the CV stack.
+        run: pip install aiomqtt orjson
+
+      - name: Environment
+        run: |
+          cp .env.example .env
+          # Every CHANGEME must go, and the bootstrap admin cannot use a
+          # .local domain — pydantic's EmailStr rejects it as a reserved TLD,
+          # so that account could never log in (D-02).
+          python - <<'PY'
+          import pathlib, re
+          p = pathlib.Path(".env")
+          text = p.read_text()
+          repl = {
+              "POSTGRES_PASSWORD": "ci_pg_pw",
+              "MQTT_PASSWORD": "ci_mqtt_pw",
+              "MINIO_ROOT_PASSWORD": "ci_minio_pw",
+              "GRAFANA_ADMIN_PASSWORD": "ci_grafana_pw",
+              "JWT_SECRET": "0" * 64,
+              "BOOTSTRAP_ADMIN_EMAIL": "admin@netra.io",
+              "BOOTSTRAP_ADMIN_PASSWORD": "CiNetra2026",
+          }
+          for key, value in repl.items():
+              text = re.sub(rf"(?m)^{key}=.*$", f"{key}={value}", text)
+          text = re.sub(
+              r"(?m)^DATABASE_URL=.*$",
+              "DATABASE_URL=postgresql+asyncpg://netra:ci_pg_pw@postgres:5432/netra",
+              text,
+          )
+          p.write_text(text)
+          assert "CHANGEME" not in text, "a CHANGEME survived"
+          PY
+
+      - name: MQTT TLS material and broker password
+        run: |
+          chmod +x infra/scripts/bootstrap.sh
+          ./infra/scripts/bootstrap.sh
+          # bootstrap.sh chowns these to uid 1883 for the broker; the runner
+          # user then cannot stat them, which breaks nothing but is noisy.
+          sudo chmod a+r infra/certs/*.crt
+
+      - name: docker compose up
+        run: docker compose up -d --build
+
+      - name: Smoke test
+        run: python tools/smoke_test.py --simulate 90
+
+      - name: Service state
+        if: always()
+        run: docker compose ps
+
+      - name: Logs on failure
+        if: failure()
+        run: |
+          for service in backend frontend mosquitto postgres agentbase; do
+            echo "::group::$service"
+            docker compose logs --tail 120 "$service" || true
+            echo "::endgroup::"
+          done
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v
