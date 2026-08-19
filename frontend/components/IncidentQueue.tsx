@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { api } from "@/lib/api";
-import type { Incident } from "@/lib/types";
+import type { Device, Incident } from "@/lib/types";
 import { SEVERITY_COLOR, SEVERITY_GLYPH } from "@/lib/types";
 
 interface Props {
   incidents: Incident[];
+  cameras: Device[];
   onChanged: () => void;
 }
 
@@ -27,9 +28,11 @@ const SOP_TEXT: Record<string, string> = {
   "SOP-MNT-02": "Physically inspect the enclosure. Preserve the tamper timestamp for the incident record.",
 };
 
-export function IncidentQueue({ incidents, onChanged }: Props) {
+export function IncidentQueue({ incidents, cameras, onChanged }: Props) {
   const [busy, setBusy] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [severity, setSeverity] = useState("all");
 
   const sorted = [...incidents].sort((a, b) => {
     const bySeverity =
@@ -38,6 +41,10 @@ export function IncidentQueue({ incidents, onChanged }: Props) {
     return new Date(b.opened_at).getTime() - new Date(a.opened_at).getTime();
   });
 
+  const filtered = sorted.filter((incident) => {
+    const haystack = `${incident.title} ${incident.summary ?? ""} ${incident.sop_key ?? ""}`.toLowerCase();
+    return (severity === "all" || incident.severity === severity) && haystack.includes(query.trim().toLowerCase());
+  });
   const act = async (id: string, fn: () => Promise<unknown>) => {
     setBusy(id);
     try {
@@ -62,19 +69,29 @@ export function IncidentQueue({ incidents, onChanged }: Props) {
         </span>
       </div>
 
+      <div className="border-b p-3" style={{ borderColor: "var(--border-hairline)" }}>
+        <div className="flex gap-2">
+          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search alerts" className="min-w-0 flex-1 rounded px-2 py-1.5 text-xs" style={{ background: "var(--surface-2)", color: "var(--text-primary)" }} />
+          <select value={severity} onChange={(event) => setSeverity(event.target.value)} className="rounded px-2 py-1.5 text-xs" style={{ background: "var(--surface-2)", color: "var(--text-secondary)" }}>
+            <option value="all">All</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+
       <div className="thin-scroll flex-1 overflow-auto">
-        {sorted.length === 0 && (
+        {filtered.length === 0 && (
           <div
             className="p-6 text-center text-sm"
             style={{ color: "var(--text-muted)" }}
           >
-            No open incidents.
+            {incidents.length === 0 ? "No open incidents." : "No incidents match this filter."}
           </div>
         )}
 
-        {sorted.map((incident) => {
+        {filtered.map((incident) => {
           const color = SEVERITY_COLOR[incident.severity];
           const isOpen = expanded === incident.id;
+          const cameraNames = cameras.filter((camera) => camera.zone_id === incident.zone_id).map((camera) => camera.name);
 
           return (
             <div
@@ -112,6 +129,7 @@ export function IncidentQueue({ incidents, onChanged }: Props) {
                     {incident.event_count} event
                     {incident.event_count === 1 ? "" : "s"} · {incident.state}
                   </span>
+                  {cameraNames.length > 0 && <span className="mt-0.5 block text-xs" style={{ color: "var(--text-secondary)" }}>Camera: {cameraNames.join(", ")}</span>}
                 </span>
               </button>
 

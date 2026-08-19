@@ -105,6 +105,21 @@ class User(Base):
     )
 
 
+class Client(Base):
+    __tablename__ = "clients"
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    organization: Mapped[str] = mapped_column(Text, nullable=False)
+    contact_name: Mapped[str] = mapped_column(Text, nullable=False)
+    email: Mapped[str] = mapped_column(Text, unique=True, nullable=False)
+    phone: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(Text, nullable=False, default="active")
+    password_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
 class AuditLog(Base):
     __tablename__ = "audit_log"
 

@@ -1,0 +1,11 @@
+Live stream: http://localhost:8765/stream.mjpg | zone 1 critical at 1.20 p/m2
+zone=1 heads=2 density=0.042 critical=False
+zone=1 heads=2 density=0.042 critical=False
+zone=1 heads=3 density=0.062 critical=False
+zone=1 heads=2 density=0.042 critical=False
+zone=1 heads=2 density=0.042 critical=False
+zone=1 heads=2 density=0.042 critical=False
+zone=1 heads=2 density=0.042 critical=False
+zone=1 heads=2 density=0.042 critical=False
+zone=1 heads=2 density=0.042 critical=False
+zone=1 heads=2 density=0.042 critical=False

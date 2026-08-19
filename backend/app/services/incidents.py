@@ -197,6 +197,12 @@ def _summarise(event: Event, zone: Zone | None) -> str:
     p = event.payload or {}
     where = zone.name if zone else (event.device_id or "unknown location")
 
+    if event.kind == "stampede_precursor" and p.get("rise_people") is not None:
+        return (
+            f"{where}: rapid crowd increase of +{p.get('rise_people')} people "
+            f"in {p.get('rise_seconds', '?')} s from camera {event.device_id or 'unknown'}, "
+            f"now {p.get('head_count', '?')} people at {p.get('density', '?')} p/m2."
+        )
     match event.kind:
         case "crowd_density" | "stampede_precursor":
             return (

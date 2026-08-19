@@ -1,0 +1,12 @@
+[ WARN:0@3.234] global cap.cpp:477 cv::VideoCapture::open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.000] global cap_ffmpeg_impl.hpp:1246 open VIDEOIO/FFMPEG: OpenCV should be configured with libavdevice to open a camera device
+[ERROR:0@3.288] global obsensor_uvc_stream_channel.cpp:163 cv::obsensor::getStreamChannelGroup Camera index out of range
+Traceback (most recent call last):
+  File "C:\Users\YekollaSiva\Desktop\netra\tools\webcam_bridge.py", line 378, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\YekollaSiva\Desktop\netra\tools\webcam_bridge.py", line 236, in main
+    cap = open_camera(args.camera_index)
+  File "C:\Users\YekollaSiva\Desktop\netra\tools\webcam_bridge.py", line 134, in open_camera
+    raise RuntimeError(f"could not open webcam index {index}")
+RuntimeError: could not open webcam index 1

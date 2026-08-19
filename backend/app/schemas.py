@@ -26,7 +26,7 @@ class ORM(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-# ── Auth ───────────────────────────────────────────────────────
+# â”€â”€ Auth â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class LoginRequest(BaseModel):
     email: EmailStr
@@ -68,7 +68,7 @@ class UserCreate(BaseModel):
     role: Role = "viewer"
 
 
-# ── Topology ───────────────────────────────────────────────────
+# â”€â”€ Topology â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class ZoneOut(ORM):
     id: int
@@ -83,7 +83,7 @@ class ZoneThresholdsIn(BaseModel):
     """Operator-adjustable crowd density thresholds for one zone.
 
     Bounded rather than free: a threshold of 0 would alarm on an empty floor
-    and one above 12 p/m² is past the density at which a crowd can physically
+    and one above 12 p/mÂ² is past the density at which a crowd can physically
     stand, so either is a typo rather than an intent. The console's slider
     tracks these bounds.
     """
@@ -94,7 +94,7 @@ class ZoneThresholdsIn(BaseModel):
     @model_validator(mode="after")
     def crit_above_warn(self) -> ZoneThresholdsIn:
         # Inverted thresholds would classify a zone 'warning' at a density it
-        # had already called 'critical' — zones_live() tests crit first, so the
+        # had already called 'critical' â€” zones_live() tests crit first, so the
         # warning band would silently never be reachable.
         if self.density_crit <= self.density_warn:
             raise ValueError("density_crit must be above density_warn")
@@ -113,7 +113,44 @@ class DeviceOut(ORM):
     config: dict[str, Any]
 
 
-# ── Events ─────────────────────────────────────────────────────
+class CameraCreate(BaseModel):
+    """Manual camera inventory entry for USB, IP and RTSP sources."""
+
+    id: str = Field(pattern=r"^CAM-[A-Za-z0-9_-]{1,32}$")
+    name: str = Field(min_length=2, max_length=120)
+    zone_id: int | None = None
+    source_type: Literal["usb", "mjpeg", "snapshot", "rtsp"]
+    source_url: str | None = Field(default=None, max_length=2048)
+    camera_index: int | None = Field(default=None, ge=0, le=32)
+    model: str | None = Field(default=None, max_length=120)
+
+    @model_validator(mode="after")
+    def source_matches_type(self) -> "CameraCreate":
+        if self.source_type == "usb":
+            if self.camera_index is None:
+                raise ValueError("camera_index is required for a USB camera")
+        elif not self.source_url or not self.source_url.startswith(("rtsp://", "http://", "https://")):
+            raise ValueError("source_url must be a valid rtsp, http, or https URL")
+        return self
+
+class DeviceStreamIn(BaseModel):
+    """Browser-viewable endpoints supplied by a local camera bridge."""
+
+    mjpeg: str | None = None
+    snapshot: str | None = None
+    control: str | None = None
+
+    @field_validator("mjpeg", "snapshot", "control")
+    @classmethod
+    def browser_url(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        if not value.startswith(("http://", "https://")):
+            raise ValueError("stream URLs must use http or https")
+        return value
+
+
+# â”€â”€ Events â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class EventIn(BaseModel):
     """Payload the edge node publishes over MQTT or POSTs to /events."""
@@ -145,7 +182,7 @@ class EventOut(ORM):
     incident_id: uuid.UUID | None
 
 
-# ── Incidents ──────────────────────────────────────────────────
+# â”€â”€ Incidents â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class IncidentOut(ORM):
     id: uuid.UUID
@@ -173,7 +210,7 @@ class IncidentResolve(BaseModel):
     false_positive: bool = False
 
 
-# ── Metrics ────────────────────────────────────────────────────
+# â”€â”€ Metrics â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class ZoneMetricIn(BaseModel):
     zone_id: int
@@ -214,7 +251,7 @@ class ZoneLive(BaseModel):
     updated_at: datetime | None
 
 
-# ── FRS ────────────────────────────────────────────────────────
+# â”€â”€ FRS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class SubjectCreate(BaseModel):
     display_name: str = Field(min_length=1)
@@ -278,7 +315,7 @@ class FaceProbe(BaseModel):
         return v
 
 
-# ── LMS ────────────────────────────────────────────────────────
+# â”€â”€ LMS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class FixtureOut(ORM):
     id: str
@@ -318,7 +355,7 @@ class ScheduleIn(BaseModel):
         return v
 
 
-# ── Gates ──────────────────────────────────────────────────────
+# â”€â”€ Gates â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class GateOut(ORM):
     id: str
@@ -336,7 +373,7 @@ class GateCommand(BaseModel):
     duration_ms: int | None = Field(default=None, ge=500, le=600_000)
 
 
-# ── Acoustic & health ──────────────────────────────────────────
+# â”€â”€ Acoustic & health â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class AcousticIn(BaseModel):
     device_id: str
@@ -375,7 +412,7 @@ class SystemHealth(BaseModel):
     open_incidents: int
 
 
-# ── Recorded-video analysis ────────────────────────────────────
+# â”€â”€ Recorded-video analysis â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class AnalysisOut(ORM):
     id: uuid.UUID
@@ -419,3 +456,49 @@ class AnalysisResult(BaseModel):
         if self.state == "failed" and not self.error:
             raise ValueError("a failed analysis must carry an error")
         return self
+
+class ClientCreate(BaseModel):
+    organization: str = Field(min_length=2, max_length=160)
+    contact_name: str = Field(min_length=2, max_length=120)
+    email: EmailStr
+    phone: str | None = Field(default=None, max_length=40)
+
+
+class ClientRegisterOut(ORM):
+    initial_password: str
+
+
+class ClientOut(ORM):
+    id: uuid.UUID
+    organization: str
+    contact_name: str
+    email: str
+    phone: str | None
+    status: str
+    created_at: datetime
+class ClientLogin(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=8)
+
+
+class ClientToken(BaseModel):
+    access_token: str
+    expires_in: int
+
+
+class ClientFeedOut(BaseModel):
+    id: str
+    name: str
+    zone_id: int | None
+    state: str
+    mjpeg: str | None
+    snapshot: str | None
+
+
+class RecordingOut(BaseModel):
+    id: str
+    camera_id: str
+    name: str
+    created_at: datetime
+    url: str
+    size_bytes: int

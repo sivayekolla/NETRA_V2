@@ -29,6 +29,7 @@ from app.routers import (
     analysis,
     auth_router,
     crowd,
+    clients,
     events,
     frs_router,
     gates,
@@ -147,6 +148,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
+    allow_origin_regex=r"^https?://(?:(?:localhost|127\.0\.0\.1)|(?:\d{1,3}\.){3}\d{1,3})(?::\d+)?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -162,6 +164,7 @@ app.include_router(lms_router.router, prefix=API)
 app.include_router(gates.router, prefix=API)
 app.include_router(analysis.router, prefix=API)
 app.include_router(crowd.router, prefix=API)
+app.include_router(clients.router, prefix=API)
 app.include_router(ws.router)
 
 Instrumentator().instrument(app).expose(app, endpoint="/metrics")

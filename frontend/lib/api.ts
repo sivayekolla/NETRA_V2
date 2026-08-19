@@ -5,17 +5,27 @@ import type {
   CrowdForecast,
   CrowdGraph,
   CrowdOutlook,
+  Client,
   Device,
   Fixture,
   Gate,
   Incident,
   ReleaseRequest,
+  Recording,
   SystemHealth,
   ZoneLive,
   ZoneMetric,
 } from "./types";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const CONFIGURED_BASE = process.env.NEXT_PUBLIC_API_URL;
+const BASE = (() => {
+  if (typeof window === "undefined") return CONFIGURED_BASE ?? "http://localhost:8000";
+  const configured = CONFIGURED_BASE ?? "";
+  if (!configured || /\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(configured)) {
+    return window.location.origin;
+  }
+  return configured;
+})();
 const TOKEN_KEY = "netra.access_token";
 const REFRESH_KEY = "netra.refresh_token";
 
@@ -114,7 +124,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 
     if (response.status === 401) {
       // Refresh unavailable, rejected, or the retry failed too. Now it really
-      // is over — drop the tokens so the shell bounces to login rather than
+      // is over ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â drop the tokens so the shell bounces to login rather than
       // leaving the console showing stale data it can no longer refresh.
       clearTokens();
       throw new ApiError("session expired", 401);
@@ -144,6 +154,15 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
  * multipart body needs the browser to generate the boundary itself. Setting
  * that header by hand is the classic way to get a silently unparseable body.
  */
+async function recordingBlob(path: string): Promise<Blob> {
+  let response = await send(path, {});
+  if (response.status === 401 && (await refreshSession())) response = await send(path, {});
+  if (!response.ok) {
+    if (response.status === 401) clearTokens();
+    throw new ApiError(response.statusText || "Could not load recording", response.status);
+  }
+  return response.blob();
+}
 async function upload<T>(path: string, form: FormData): Promise<T> {
   const send = () =>
     fetch(`${BASE}/api/v1${path}`, {
@@ -185,7 +204,13 @@ export async function login(email: string, password: string): Promise<void> {
 }
 
 export const api = {
+  recordings: () => request<Recording[]>("/recordings"),
+  recordingBlob: (url: string) => recordingBlob(url.replace("/api/v1", "")),
+  verifyPassword: (password: string) =>
+    request<void>("/auth/verify-password", { method: "POST", body: JSON.stringify({ password }) }),
   health: () => request<SystemHealth>("/health/full"),
+  clients: () => request<Client[]>("/clients"),
+  registerClient: (body: { organization: string; contact_name: string; email: string; phone?: string }) => request<Client & { initial_password: string }>("/clients", { method: "POST", body: JSON.stringify(body) }),
   zonesLive: () => request<ZoneLive[]>("/zones/live"),
   zoneHistory: (zoneId: number, minutes = 30) =>
     request<ZoneMetric[]>(`/zones/${zoneId}/metrics?minutes=${minutes}`),
@@ -204,6 +229,9 @@ export const api = {
       body: JSON.stringify({ resolution, false_positive: falsePositive }),
     }),
   devices: () => request<Device[]>("/devices"),
+  createCamera: (body: {
+    id: string; name: string; zone_id: number | null; source_type: "usb" | "mjpeg" | "snapshot" | "rtsp"; source_url?: string; camera_index?: number; model?: string;
+  }) => request<Device>("/devices/cameras", { method: "POST", body: JSON.stringify(body) }),
   analyses: () => request<AnalysisJob[]>("/analysis"),
   analysis: (id: string) => request<AnalysisJob>(`/analysis/${id}`),
   deleteAnalysis: (id: string) =>

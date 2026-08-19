@@ -64,8 +64,8 @@
   --status-serious: #ec835a;
   --status-critical: #d03b3b;
 
-  --radius-card: 16px;
-  --radius-control: 10px;
+  --radius-card: 8px;
+  --radius-control: 6px;
   --radius-pill: 999px;
 
   /* Long, low-opacity shadow. On a near-black page a tight dark shadow is

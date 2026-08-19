@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -34,6 +35,12 @@ from app.schemas import (
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 DB = Annotated[AsyncSession, Depends(get_db)]
+
+
+class PasswordConfirmation(BaseModel):
+    """One-time password confirmation for a sensitive operator action."""
+
+    password: str = Field(min_length=1, max_length=512)
 
 
 @router.post("/login", response_model=TokenPair)
@@ -81,6 +88,14 @@ async def refresh(body: RefreshRequest, db: DB) -> TokenPair:
 @router.get("/me", response_model=UserOut)
 async def me(user: CurrentUser) -> User:
     return user
+
+
+@router.post("/verify-password")
+async def verify_current_password(body: PasswordConfirmation, user: CurrentUser, request: Request, db: DB) -> None:
+    """Require a fresh password check before a sensitive local control action."""
+    if not verify_password(body.password, user.password_hash):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="incorrect password")
+    await audit(db, user, "auth.password_confirm", request=request)
 
 
 @router.get("/users", response_model=list[UserOut])

@@ -39,6 +39,7 @@ services:
       - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
       - ./infra/mosquitto/passwd:/mosquitto/config/passwd:ro
       - ./infra/certs:/certs:ro
+      - "./_video/NETRA Review:/recordings:ro"
       - mqttdata:/mosquitto/data
     ports:
       - "1883:1883"
@@ -87,6 +88,7 @@ services:
         condition: service_started
     volumes:
       - ./infra/certs:/certs:ro
+      - "./_video/NETRA Review:/recordings:ro"
     ports:
       - "8000:8000"
     healthcheck:

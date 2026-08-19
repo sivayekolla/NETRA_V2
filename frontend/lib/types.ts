@@ -66,9 +66,19 @@ export interface Device {
     rtsp?: string;
     mjpeg?: string;
     snapshot?: string;
+    control?: string;
     fps?: number;
     resolution?: string;
   };
+}
+
+export interface Recording {
+  id: string;
+  camera_id: string;
+  name: string;
+  created_at: string;
+  url: string;
+  size_bytes: number;
 }
 
 export interface Fixture {
@@ -106,7 +116,7 @@ export interface SystemHealth {
   open_incidents: number;
 }
 
-/** Fixed zone → categorical slot. Never derived from array order. */
+/** Fixed zone â†’ categorical slot. Never derived from array order. */
 export const ZONE_SERIES: Record<number, string> = {
   1: "var(--series-1)",
   2: "var(--series-2)",
@@ -121,13 +131,13 @@ export const SEVERITY_COLOR: Record<Severity, string> = {
   critical: "var(--status-critical)",
 };
 
-/** Status colour never travels alone — each ships with a glyph and a label. */
+/** Status colour never travels alone â€” each ships with a glyph and a label. */
 export const SEVERITY_GLYPH: Record<Severity, string> = {
-  info: "•",
-  low: "▪",
-  medium: "▲",
-  high: "◆",
-  critical: "⬤",
+  info: "â€¢",
+  low: "â–ª",
+  medium: "â–²",
+  high: "â—†",
+  critical: "â¬¤",
 };
 
 export type AnalysisState = "queued" | "running" | "done" | "failed";
@@ -199,7 +209,7 @@ export interface AnalysisReport {
   }[];
 }
 
-/* ── Crowd capacity ─────────────────────────────────────────────────────── */
+/* â”€â”€ Crowd capacity â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 export interface CrowdGraphZone {
   zone_id: number;
@@ -208,7 +218,7 @@ export interface CrowdGraphZone {
   queuing: boolean;
   sink: boolean;
   max_density: number;
-  /** Null for an egress zone — an exit has no capacity and no headroom. */
+  /** Null for an egress zone â€” an exit has no capacity and no headroom. */
   capacity_at_max: number | null;
   jam_capacity: number | null;
 }
@@ -296,7 +306,7 @@ export interface ReleaseRequest {
 /**
  * `unknown` is deliberately NOT styled as good news. Zones with no recent
  * metric are projected as empty, so a green light here would be computed from
- * absent data — see docs/15_Defects_and_Fixes.md D-27. It reads as a fault,
+ * absent data â€” see docs/15_Defects_and_Fixes.md D-27. It reads as a fault,
  * because that is what a silent camera is.
  */
 export const CROWD_STATUS_STYLE: Record<
@@ -306,25 +316,25 @@ export const CROWD_STATUS_STYLE: Record<
   clear: {
     label: "Clear",
     color: "var(--status-good)",
-    glyph: "●",
+    glyph: "â—",
     blurb: "Every zone reporting, none near the critical density.",
   },
   watch: {
     label: "Watch",
     color: "var(--status-warning)",
-    glyph: "▲",
+    glyph: "â–²",
     blurb: "A zone reaches the density where throughput starts to fall.",
   },
   unknown: {
     label: "Unknown",
     color: "var(--status-serious)",
-    glyph: "◆",
+    glyph: "â—†",
     blurb: "A zone has no recent metric. This outlook is incomplete.",
   },
   breach: {
     label: "Breach forecast",
     color: "var(--status-critical)",
-    glyph: "⬤",
+    glyph: "â¬¤",
     blurb: "A zone crosses its safety ceiling with nothing released.",
   },
 };
@@ -336,19 +346,19 @@ export const RELEASE_VERDICT_STYLE: Record<
   safe: {
     label: "Safe to release",
     color: "var(--status-good)",
-    glyph: "●",
+    glyph: "â—",
     blurb: "The whole cohort clears the horizon with no zone over its ceiling.",
   },
   limit: {
     label: "Release a smaller cohort",
     color: "var(--status-warning)",
-    glyph: "▲",
+    glyph: "â–²",
     blurb: "This many would breach. The figure below is what fits.",
   },
   deny: {
     label: "Hold the gate",
     color: "var(--status-critical)",
-    glyph: "⬤",
+    glyph: "â¬¤",
     blurb: "A zone is already over its ceiling with nothing released.",
   },
 };
@@ -364,25 +374,35 @@ export const VERDICT_STYLE: Record<
   precursor_detected: {
     label: "Stampede precursor detected",
     color: "var(--status-critical)",
-    glyph: "⬤",
+    glyph: "â¬¤",
     blurb: "Dense, stalled and still rising at the same moment.",
   },
   elevated_risk: {
     label: "Elevated risk",
     color: "var(--status-warning)",
-    glyph: "▲",
+    glyph: "â–²",
     blurb: "Flow departed from its own baseline, short of the full precursor.",
   },
   no_precursor: {
     label: "No precursor detected",
     color: "var(--status-good)",
-    glyph: "●",
+    glyph: "â—",
     blurb: "Crowd tracked throughout; no precursor and no flow anomaly.",
   },
   inconclusive: {
     label: "Inconclusive",
     color: "var(--text-muted)",
-    glyph: "○",
+    glyph: "â—‹",
     blurb: "The footage cannot support a verdict either way.",
   },
 };
+
+export interface Client {
+  id: string;
+  organization: string;
+  contact_name: string;
+  email: string;
+  phone: string | null;
+  status: string;
+  created_at: string;
+}

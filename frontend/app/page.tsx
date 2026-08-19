@@ -3,21 +3,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { CameraManager } from "@/components/CameraManager";
+import { ClientPortal } from "@/components/ClientPortal";
 import { CameraModal } from "@/components/CameraModal";
-import { CapacityForecast } from "@/components/CapacityForecast";
 import { DensityChart } from "@/components/DensityChart";
 import { DensityControl } from "@/components/DensityControl";
 import { DeviceStrip } from "@/components/DeviceStrip";
 import { IncidentQueue } from "@/components/IncidentQueue";
-import { LightPanel } from "@/components/LightPanel";
+import { LiveCameraGrid } from "@/components/LiveCameraGrid";
+import { Playback } from "@/components/Playback";
+import { RiskPanel } from "@/components/RiskPanel";
 import { StatTile } from "@/components/StatTile";
-import { VideoAnalysis } from "@/components/VideoAnalysis";
-import { api, clearTokens, getToken } from "@/lib/api";
+import { StampedePrediction } from "@/components/StampedePrediction";
+import { ApiError, api, clearTokens, getToken } from "@/lib/api";
 import { useLiveFeed } from "@/lib/useLiveFeed";
 import { ZONE_SERIES } from "@/lib/types";
 import type {
+  Client,
   Device,
-  Fixture,
   Gate,
   Incident,
   SystemHealth,
@@ -26,8 +29,7 @@ import type {
 } from "@/lib/types";
 
 /** Slow-changing data is polled; alarms arrive over the websocket. */
-const SLOW_POLL_MS = 15_000;
-const ZONE_POLL_MS = 2_000;
+const AUTO_REFRESH_MS = 20_000;
 const SPARK_POINTS = 24;
 
 /** Even-spaced downsample to at most `count` points, keeping first and last. */
@@ -47,29 +49,28 @@ function changePct(values: number[]): number | null {
 }
 
 const NAV = [
-  { id: "overview", label: "Overview", icon: "▦" },
-  { id: "density", label: "Crowd density", icon: "◠" },
-  { id: "zones", label: "Zones", icon: "▤" },
-  { id: "capacity", label: "Capacity & release", icon: "⇥" },
-  { id: "lighting", label: "Lighting", icon: "☀" },
-  { id: "devices", label: "Devices & access", icon: "▣" },
-  { id: "analysis", label: "Video analysis", icon: "▷" },
-  { id: "alarms", label: "Alarm queue", icon: "◈" },
+  { id: "overview", label: "Live feed", icon: "" },
+  { id: "playback", label: "Playback", icon: "" },
+  { id: "density", label: "Crowd density", icon: "" },
+  { id: "zones", label: "Zones", icon: "" },
+  { id: "devices", label: "Devices & access", icon: "" },
+  { id: "alarms", label: "Alarm queue", icon: "" },
 ];
 
 export default function Dashboard() {
   const router = useRouter();
 
   const [zones, setZones] = useState<ZoneLive[]>([]);
+  const [clients, setClients] = useState<Client[]>([]);
   const [history, setHistory] = useState<Record<number, ZoneMetric[]>>({});
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [devices, setDevices] = useState<Device[]>([]);
-  const [fixtures, setFixtures] = useState<Fixture[]>([]);
   const [gates, setGates] = useState<Gate[]>([]);
   const [health, setHealth] = useState<SystemHealth | null>(null);
   const [minutes, setMinutes] = useState(30);
   const [openCamera, setOpenCamera] = useState<Device | null>(null);
-  const [section, setSection] = useState("overview");
+  const [section, setSection] = useState("devices");
+  const [loading, setLoading] = useState(true);
 
   const minutesRef = useRef(minutes);
   minutesRef.current = minutes;
@@ -78,30 +79,36 @@ export default function Dashboard() {
     if (!getToken()) router.replace("/login");
   }, [router]);
 
+  const handleApiError = useCallback((error: unknown) => {
+    if (error instanceof ApiError && error.status === 401) {
+      clearTokens();
+      router.replace("/login");
+      return;
+    }
+    console.error(error);
+  }, [router]);
   const refreshIncidents = useCallback(async () => {
     try {
       setIncidents(await api.incidents());
     } catch (error) {
-      console.error(error);
+      handleApiError(error);
     }
-  }, []);
+  }, [handleApiError]);
 
   const refreshSlow = useCallback(async () => {
     try {
-      const [d, f, g, h] = await Promise.all([
+      const [d, g, h] = await Promise.all([
         api.devices(),
-        api.fixtures(),
         api.gates(),
         api.health(),
       ]);
       setDevices(d);
-      setFixtures(f);
       setGates(g);
       setHealth(h);
     } catch (error) {
-      console.error(error);
+      handleApiError(error);
     }
-  }, []);
+  }, [handleApiError]);
 
   const refreshZones = useCallback(async () => {
     try {
@@ -115,27 +122,25 @@ export default function Dashboard() {
         Object.fromEntries(live.map((z, i) => [z.zone_id, series[i]])),
       );
     } catch (error) {
-      console.error(error);
+      handleApiError(error);
     }
-  }, []);
+  }, [handleApiError]);
 
   useEffect(() => {
     // Don't poll without a token. The redirect above is queued, not
     // immediate, so on a cold visit this effect would otherwise fire six
     // unauthenticated requests, take six 401s, and clear tokens on the way
-    // out — a burst of console errors on every first load.
+    // out Ã¢â‚¬â€ a burst of console errors on every first load.
     if (!getToken()) return;
 
-    refreshZones();
-    refreshIncidents();
-    refreshSlow();
-
-    const zoneTimer = setInterval(refreshZones, ZONE_POLL_MS);
-    const slowTimer = setInterval(refreshSlow, SLOW_POLL_MS);
-    return () => {
-      clearInterval(zoneTimer);
-      clearInterval(slowTimer);
+    const refreshDashboard = async () => {
+      await Promise.all([refreshZones(), refreshIncidents(), refreshSlow()]);
+      setLoading(false);
     };
+    refreshDashboard();
+
+    const dashboardTimer = setInterval(refreshDashboard, AUTO_REFRESH_MS);
+    return () => clearInterval(dashboardTimer);
   }, [refreshZones, refreshIncidents, refreshSlow]);
 
   // Refetch history immediately when the operator changes the time range.
@@ -164,7 +169,7 @@ export default function Dashboard() {
             refreshZones();
             break;
           case "desync":
-            // We fell behind the stream — reconcile from REST rather than
+            // We fell behind the stream Ã¢â‚¬â€ reconcile from REST rather than
             // trusting locally patched state.
             refreshIncidents();
             refreshSlow();
@@ -206,6 +211,7 @@ export default function Dashboard() {
 
   const cameras = devices.filter((d) => d.kind === "camera");
   const rangeLabel = `${minutes} min`;
+  const viewTitle = NAV.find((item) => item.id === section)?.label ?? "Command overview";
 
   const signOut = () => {
     clearTokens();
@@ -214,12 +220,15 @@ export default function Dashboard() {
 
   const goto = (id: string) => {
     setSection(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  if (loading) {
+    return <main className="grid min-h-screen place-items-center p-6"><div className="card w-full max-w-md p-6"><div className="spin h-5 w-5 rounded-full border-2 border-current border-r-transparent" style={{ color: "var(--accent-ink)" }} /><h1 className="mt-4 text-lg font-semibold">Loading command console</h1><p className="mt-1 text-sm" style={{ color: "var(--text-muted)" }}>Connecting to live cameras, zones, and alarms.</p></div></main>;
+  }
 
   return (
     <div className="flex min-h-screen">
-      {/* ── Sidebar ─────────────────────────────────────────────── */}
+      {/* Ã¢â€â‚¬Ã¢â€â‚¬ Sidebar Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */}
       <aside
         className="sticky top-0 hidden h-screen w-[232px] shrink-0 flex-col justify-between border-r p-4 lg:flex"
         style={{ borderColor: "var(--border-hairline)", background: "var(--surface-1)" }}
@@ -278,46 +287,6 @@ export default function Dashboard() {
             })}
           </nav>
 
-          {cameras.length > 0 && (
-            <div className="mt-6">
-              <div
-                className="px-3 text-[11px] uppercase tracking-wide"
-                style={{ color: "var(--text-faint)" }}
-              >
-                Cameras
-              </div>
-              <div className="mt-1.5 flex flex-col gap-0.5">
-                {cameras.map((camera) => (
-                  <button
-                    key={camera.id}
-                    onClick={() => setOpenCamera(camera)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-left text-xs"
-                    style={{ color: "var(--text-secondary)" }}
-                    aria-label={`Open live feed for ${camera.id}`}
-                  >
-                    <span
-                      aria-hidden
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{
-                        background:
-                          camera.state === "online"
-                            ? "var(--status-good)"
-                            : "var(--status-critical)",
-                      }}
-                    />
-                    <span className="truncate">{camera.id}</span>
-                    <span
-                      className="ml-auto"
-                      aria-hidden
-                      style={{ color: "var(--accent-ink)" }}
-                    >
-                      ▶
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
 
         <div className="flex flex-col gap-2">
@@ -333,14 +302,14 @@ export default function Dashboard() {
                   color: connected ? "var(--status-good)" : "var(--status-critical)",
                 }}
               >
-                {connected ? "●" : "⬤"}
+                {connected ? "ON" : "OFF"}
               </span>
               <span style={{ color: "var(--text-secondary)" }}>
                 {connected ? "Live feed connected" : "Live feed down"}
               </span>
             </div>
             <div className="mt-1.5">
-              {health?.site_id ?? "—"} · v{health?.version ?? "—"}
+              {health?.site_id ?? "-"} / v{health?.version ?? "-"}
             </div>
           </div>
           <button
@@ -353,13 +322,13 @@ export default function Dashboard() {
         </div>
       </aside>
 
-      {/* ── Main ────────────────────────────────────────────────── */}
+      {/* Ã¢â€â‚¬Ã¢â€â‚¬ Main Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */}
       <main className="min-w-0 flex-1 p-4 lg:p-6">
         <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-xl font-semibold">Command overview</h1>
+            <h1 className="text-xl font-semibold">{viewTitle}</h1>
             <p className="mt-0.5 text-xs" style={{ color: "var(--text-muted)" }}>
-              {zones.length} zones · {devices.length} devices · last {rangeLabel}
+              {zones.length} zones, {devices.length} devices, last {rangeLabel}
             </p>
           </div>
           <div className="flex items-center gap-2 lg:hidden">
@@ -370,7 +339,7 @@ export default function Dashboard() {
                   color: connected ? "var(--status-good)" : "var(--status-critical)",
                 }}
               >
-                {connected ? "●" : "⬤"}
+                {connected ? "ON" : "OFF"}
               </span>
               {connected ? "Live" : "Down"}
             </span>
@@ -384,144 +353,21 @@ export default function Dashboard() {
           </div>
         </header>
 
-        {/* KPI row. Exactly one hero figure — the occupancy the room leads with. */}
-        <section
-          id="overview"
-          className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4"
-        >
-          <StatTile
-            hero
-            icon="◍"
-            label="People on site"
-            value={totalHeads}
-            trend={headsTrend}
-            delta={
-              changePct(headsTrend) === null
-                ? null
-                : {
-                    value: changePct(headsTrend)!,
-                    period: rangeLabel,
-                    // More people is not good news in a crowd-safety console.
-                    upIsGood: false,
-                  }
-            }
-            detail={`across ${zones.length} zones`}
-          />
-          <StatTile
-            icon="◠"
-            label="Peak density"
-            value={worstZone ? worstZone.density.toFixed(2) : "—"}
-            unit="p/m²"
-            trend={peakTrend}
-            trendColor={
-              worstZone ? (ZONE_SERIES[worstZone.zone_id] ?? "var(--text-muted)") : undefined
-            }
-            delta={
-              changePct(peakTrend) === null
-                ? null
-                : { value: changePct(peakTrend)!, period: rangeLabel, upIsGood: false }
-            }
-            status={
-              worstZone?.status === "critical"
-                ? "critical"
-                : worstZone?.status === "warning"
-                  ? "warning"
-                  : "good"
-            }
-            statusLabel={worstZone ? worstZone.name : undefined}
-          />
-          <StatTile
-            icon="◈"
-            label="Open alarms"
-            value={incidents.length}
-            status={criticalCount > 0 ? "critical" : "good"}
-            statusLabel={
-              criticalCount > 0 ? `${criticalCount} high or critical` : "Nominal"
-            }
-            detail={
-              incidents.length > 0
-                ? `${incidents.filter((i) => i.state === "new").length} unacknowledged`
-                : undefined
-            }
-          />
-          <StatTile
-            icon="▣"
-            label="Devices online"
-            value={health ? `${health.devices_online}/${health.devices_total}` : "—"}
-            status={
-              health && health.devices_online < health.devices_total
-                ? "warning"
-                : "good"
-            }
-            statusLabel={
-              health && health.devices_online < health.devices_total
-                ? "Some offline"
-                : "All reporting"
-            }
-            detail={
-              health
-                ? [
-                    health.database ? null : "DB down",
-                    health.mqtt ? null : "MQTT down",
-                    health.object_store ? null : "storage down",
-                    health.vector_store ? null : "vector store down",
-                  ]
-                    .filter(Boolean)
-                    .join(", ") || "All subsystems up"
-                : undefined
-            }
-          />
-        </section>
-
-        <div className="grid gap-5 xl:grid-cols-[1fr_360px]">
-          <div className="min-w-0 space-y-5">
-            <div id="density">
-              <DensityChart
-                zones={zones}
-                history={history}
-                minutes={minutes}
-                onMinutesChange={setMinutes}
-              />
-            </div>
-
-            <section id="zones" className="grid gap-3 md:grid-cols-3">
-              {zones.map((zone) => (
-                <DensityControl
-                  key={zone.zone_id}
-                  zone={zone}
-                  onSaved={refreshZones}
-                />
-              ))}
-            </section>
-
-            <div id="capacity">
-              <CapacityForecast />
-            </div>
-
-            <div className="grid gap-5 lg:grid-cols-2">
-              <div id="lighting">
-                <LightPanel fixtures={fixtures} onChanged={refreshSlow} />
-              </div>
-              <div id="devices">
-                <DeviceStrip
-                  devices={devices}
-                  gates={gates}
-                  onChanged={refreshSlow}
-                  onOpenCamera={setOpenCamera}
-                />
-              </div>
-            </div>
-
-            <div id="analysis">
-              <VideoAnalysis />
-            </div>
-          </div>
-
-          <div id="alarms" className="xl:sticky xl:top-6 xl:h-[calc(100vh-3rem)]">
-            <IncidentQueue incidents={incidents} onChanged={refreshIncidents} />
-          </div>
-        </div>
-      </main>
+        {section === "overview" && <>
+          <LiveCameraGrid cameras={cameras} onOpen={setOpenCamera} />
+          <section className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <StatTile hero icon="" label="People on site" value={totalHeads} trend={headsTrend} detail={`across ${zones.length} zones`} />
+            <StatTile icon="" label="Peak density" value={worstZone ? worstZone.density.toFixed(2) : "-"} unit="p/m2" trend={peakTrend} trendColor={worstZone ? (ZONE_SERIES[worstZone.zone_id] ?? "var(--text-muted)") : undefined} status={worstZone?.status === "critical" ? "critical" : worstZone?.status === "warning" ? "warning" : "good"} statusLabel={worstZone?.name} />
+            <StatTile icon="" label="Open alarms" value={incidents.length} status={criticalCount > 0 ? "critical" : "good"} statusLabel={criticalCount > 0 ? `${criticalCount} high priority` : "Nominal"} />
+            <StatTile icon="" label="Devices online" value={health ? `${health.devices_online}/${health.devices_total}` : "-"} status={health && health.devices_online < health.devices_total ? "warning" : "good"} statusLabel={health && health.devices_online < health.devices_total ? "Some offline" : "All reporting"} />
+          </section>
+        </>}
+        {section === "clients" && <ClientPortal clients={clients} onRegistered={refreshSlow} />}
+        {section === "playback" && <Playback />}
+        {section === "density" && <section className="grid gap-5 2xl:grid-cols-2"><DensityChart zones={zones} history={history} minutes={minutes} onMinutesChange={setMinutes} /><StampedePrediction zones={zones} history={history} /></section>}
+        {section === "zones" && <section className="space-y-5"><RiskPanel zones={zones} incidents={incidents} cameras={cameras} history={history} /><div className="grid gap-3 md:grid-cols-3">{zones.map((zone) => <DensityControl key={zone.zone_id} zone={zone} onSaved={refreshZones} />)}</div></section>}
+        {section === "devices" && <section className="space-y-5"><CameraManager zones={zones} onAdded={refreshSlow} /><DeviceStrip devices={devices} gates={gates} onChanged={refreshSlow} onOpenCamera={setOpenCamera} /></section>}
+        {section === "alarms" && <section className="mx-auto max-w-4xl"><IncidentQueue incidents={incidents} cameras={cameras} onChanged={refreshIncidents} /></section>}      </main>
 
       <CameraModal camera={openCamera} onClose={() => setOpenCamera(null)} />
     </div>

@@ -3,7 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { getToken } from "./api";
 
-const WS_URL = process.env.NEXT_PUBLIC_WS_URL ?? "ws://localhost:8000/ws";
+const CONFIGURED_WS_URL = process.env.NEXT_PUBLIC_WS_URL;
+const WS_URL = (() => {
+  if (typeof window === "undefined") return CONFIGURED_WS_URL ?? "ws://localhost:8000/ws";
+  const configured = CONFIGURED_WS_URL ?? "";
+  if (!configured || /\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(configured)) {
+    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    return `${protocol}//${window.location.host}/ws`;
+  }
+  return configured;
+})();
 
 export interface LiveMessage {
   topic: string;

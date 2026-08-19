@@ -1,0 +1,15 @@
+
+> netra-iccc@1.0.0 dev
+> next dev
+
+  ▲ Next.js 14.2.21
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.2s
+ ○ Compiling / ...
+ ✓ Compiled / in 4.6s (491 modules)
+ GET / 200 in 4867ms
+ ○ Compiling /login ...
+ ✓ Compiled /login in 4.6s (497 modules)
+ GET /login 200 in 4770ms
